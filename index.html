@@ -52,7 +52,7 @@
     ::-webkit-scrollbar-thumb:hover {
       background: #94a3b8;
     }
-    /* Custom checkbox styling agar enak disentuh di tablet & desktop */
+    /* Custom checkbox styling agar nyaman disentuh di tablet & desktop */
     .custom-check {
       appearance: none;
       -webkit-appearance: none;
@@ -119,6 +119,11 @@
       }
       .print-break-avoid {
         break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .print-page-break {
+        break-before: page;
+        page-break-before: always;
       }
       /* Isolasi cetak khusus Kartu Laporan Orang Tua (1 siswa saja, penuh warna) */
       body.printing-parent-report header,
@@ -168,14 +173,14 @@
             Tersimpan otomatis
           </span>
 
-          <button onclick="openProfileModal()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/10 hover:bg-white/20 transition text-white border border-white/15">
+          <button type="button" onclick="openProfileModal()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/10 hover:bg-white/20 transition text-white border border-white/15">
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>
             </svg>
             Atur Profil 2 Siswa
           </button>
 
-          <button onclick="exportData()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/10 hover:bg-white/20 transition text-white border border-white/15" title="Unduh cadangan JSON">
+          <button type="button" onclick="exportData()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/10 hover:bg-white/20 transition text-white border border-white/15" title="Unduh cadangan JSON">
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
             </svg>
@@ -190,7 +195,7 @@
             <input type="file" id="importFileInput" accept=".json" class="hidden" onchange="importData(event)" />
           </label>
 
-          <button onclick="window.print()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-500 hover:bg-indigo-400 transition text-white shadow-sm">
+          <button type="button" onclick="window.print()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-500 hover:bg-indigo-400 transition text-white shadow-sm">
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/>
             </svg>
@@ -211,25 +216,25 @@
   <!-- ==================== NAVIGASI TAB UTAMA ==================== -->
   <nav class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-4 no-print">
     <div class="bg-white rounded-2xl p-1.5 shadow-sm border border-slate-200 flex flex-wrap gap-1.5">
-      <button id="tabBtnRpp" onclick="switchTab('rpp')" class="flex-1 min-w-[150px] flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition">
+      <button type="button" id="tabBtnRpp" onclick="switchTab('rpp')" class="flex-1 min-w-[150px] flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
         </svg>
         Tracker RPP 15 Minggu
       </button>
-      <button id="tabBtnMateri" onclick="switchTab('materi')" class="flex-1 min-w-[150px] flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition">
+      <button type="button" id="tabBtnMateri" onclick="switchTab('materi')" class="flex-1 min-w-[150px] flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
         </svg>
         Ceklis Materi Kisi Kisi
       </button>
-      <button id="tabBtnAnalitik" onclick="switchTab('analitik')" class="flex-1 min-w-[150px] flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition">
+      <button type="button" id="tabBtnAnalitik" onclick="switchTab('analitik')" class="flex-1 min-w-[150px] flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
         </svg>
         Perbandingan & Grafik
       </button>
-      <button id="tabBtnLaporan" onclick="switchTab('laporan')" class="flex-1 min-w-[150px] flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition">
+      <button type="button" id="tabBtnLaporan" onclick="switchTab('laporan')" class="flex-1 min-w-[150px] flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
         </svg>
@@ -247,16 +252,16 @@
       <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 no-print">
         <div class="flex flex-wrap items-center gap-2">
           <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 mr-1">Filter Fase:</span>
-          <button onclick="setPhaseFilter('all')" id="filterAll" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition">Semua (15 Minggu)</button>
-          <button onclick="setPhaseFilter('1')" id="filterP1" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition">Fase 1: Fondasi (M1 hingga M7)</button>
-          <button onclick="setPhaseFilter('2')" id="filterP2" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition">Fase 2: Drilling (M8 hingga M15)</button>
+          <button type="button" onclick="setPhaseFilter('all')" id="filterAll" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition">Semua (15 Minggu)</button>
+          <button type="button" onclick="setPhaseFilter('1')" id="filterP1" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition">Fase 1: Fondasi (M1 hingga M7)</button>
+          <button type="button" onclick="setPhaseFilter('2')" id="filterP2" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition">Fase 2: Drilling (M8 hingga M15)</button>
         </div>
 
         <div class="flex flex-wrap items-center gap-2">
           <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 mr-1">Fokus Tampilan:</span>
-          <button onclick="setStudentView('both')" id="viewBothBtn" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition">2 Siswa Berdampingan</button>
-          <button onclick="setStudentView('s1')" id="viewS1Btn" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition">Hanya Siswa 1</button>
-          <button onclick="setStudentView('s2')" id="viewS2Btn" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition">Hanya Siswa 2</button>
+          <button type="button" onclick="setStudentView('both')" id="viewBothBtn" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition">2 Siswa Berdampingan</button>
+          <button type="button" onclick="setStudentView('s1')" id="viewS1Btn" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition">Hanya Siswa 1</button>
+          <button type="button" onclick="setStudentView('s2')" id="viewS2Btn" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition">Hanya Siswa 2</button>
         </div>
       </div>
 
@@ -298,7 +303,7 @@
       </div>
     </div>
 
-    <!-- TAB 4: GENERATOR LAPORAN MINGGUAN ORANG TUA (TERISOLASI PER SISWA) -->
+    <!-- TAB 4: GENERATOR LAPORAN ORANG TUA (TUNGGAL & GABUNGAN MULTI MINGGU) -->
     <div id="viewLaporan" class="hidden space-y-5">
       <div id="laporanContainer" class="space-y-5">
         <!-- Dirender oleh JavaScript -->
@@ -312,7 +317,7 @@
     <div>
       Acuan Kategori Nilai TKA SMP: <span class="font-semibold text-emerald-700">Istimewa (&ge;95)</span> • <span class="font-semibold text-blue-700">Baik (56,67 hingga 94,99)</span> • <span class="font-semibold text-amber-700">Memadai (33,33 hingga 56,66)</span> • <span class="font-semibold text-rose-700">Kurang (&lt;33,33)</span>
     </div>
-    <button onclick="openResetModal()" class="text-rose-600 hover:text-rose-700 font-semibold underline underline-offset-2">
+    <button type="button" onclick="openResetModal()" class="text-rose-600 hover:text-rose-700 font-semibold underline underline-offset-2">
       Reset Seluruh Data Tracker
     </button>
   </footer>
@@ -327,7 +332,7 @@
     <div class="bg-white rounded-2xl shadow-xl max-w-lg w-full p-6 border border-slate-200 my-auto max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between mb-4">
         <h3 class="text-lg font-bold text-slate-900">Pengaturan Profil Tutor & 2 Siswa</h3>
-        <button onclick="closeProfileModal()" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-600">
+        <button type="button" onclick="closeProfileModal()" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-600">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
       </div>
@@ -405,8 +410,8 @@
       </div>
 
       <div class="mt-6 flex justify-end gap-2">
-        <button onclick="closeProfileModal()" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 transition">Batal</button>
-        <button onclick="saveProfiles()" class="px-5 py-2 rounded-xl text-sm font-semibold bg-navy-800 hover:bg-navy-700 text-white transition shadow-sm">Simpan Perubahan</button>
+        <button type="button" onclick="closeProfileModal()" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 transition">Batal</button>
+        <button type="button" onclick="saveProfiles()" class="px-5 py-2 rounded-xl text-sm font-semibold bg-navy-800 hover:bg-navy-700 text-white transition shadow-sm">Simpan Perubahan</button>
       </div>
     </div>
   </div>
@@ -421,11 +426,11 @@
         <h3 class="text-base font-bold text-slate-900">Reset Seluruh Data Tracker?</h3>
       </div>
       <p class="text-sm text-slate-600 mb-5">
-        Seluruh centang RPP 15 minggu, ceklis materi kisi kisi, skor Set A/Set B, dan catatan untuk kedua siswa akan dikembalikan ke kondisi awal kosong. Pastikan Anda sudah mencadangkan data jika masih diperlukan.
+        Seluruh centang RPP 15 minggu, jumlah soal terbahas, ceklis materi kisi kisi, skor Set A/Set B, dan catatan untuk kedua siswa akan dikembalikan ke kondisi awal kosong. Pastikan Anda sudah mencadangkan data jika masih diperlukan.
       </p>
       <div class="flex justify-end gap-2">
-        <button onclick="closeResetModal()" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 transition">Batal</button>
-        <button onclick="confirmResetAll()" class="px-4 py-2 rounded-xl text-sm font-semibold bg-rose-600 hover:bg-rose-700 text-white transition">Ya, Reset Semua</button>
+        <button type="button" onclick="closeResetModal()" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 transition">Batal</button>
+        <button type="button" onclick="confirmResetAll()" class="px-4 py-2 rounded-xl text-sm font-semibold bg-rose-600 hover:bg-rose-700 text-white transition">Ya, Reset Semua</button>
       </div>
     </div>
   </div>
@@ -729,19 +734,32 @@
       pgk: "Strategi verifikasi menyeluruh pada soal Pilihan Ganda Kompleks (MCMA & Benar/Salah) agar tidak terjebak jawaban sebagian."
     };
 
+    // Opsi tindak lanjut ketika 30 soal Set A belum habis dibahas di kelas
+    const CARRYOVER_OPTIONS = {
+      none: { label: "Belum ditentukan", short: "Ada sisa soal", color: "#b45309", bg: "#fffbeb", border: "#fcd34d" },
+      lanjut_pekan_depan: { label: "Dilanjut awal pekan depan", short: "Lanjut pekan depan", color: "#c2410c", bg: "#fff7ed", border: "#fdba74" },
+      jadi_pr: { label: "Dialihkan jadi PR mandiri", short: "Dialihkan jadi PR", color: "#1d4ed8", bg: "#eff6ff", border: "#93c5fd" },
+      dicukupkan: { label: "Dicukupkan / diskip (dianggap tuntas)", short: "Dicukupkan (tuntas)", color: "#047857", bg: "#ecfdf5", border: "#6ee7b7" }
+    };
+
     // =========================================================================
-    // 3. STATE MANAGEMENT & LOCALSTORAGE
+    // 3. STATE MANAGEMENT & SAFE STORAGE (AMAN DI IFRAME SANDBOX)
     // =========================================================================
     const STORAGE_KEY = "tka_smp_rpp_tracker_v1";
+    let storageAvailable = true;
 
     function createDefaultStudentData() {
       const weeks = {};
       RPP_WEEKS.forEach(w => {
         weeks[w.week] = {
-          konsep: false,       // Hanya aktif di Fase 1 (M1 hingga M7)
-          setA: false,         // 30 Soal Set A (Sesi Les)
-          setB: false,         // 20 Soal Set B (PR Website)
-          forensics: false,    // Audit Error Forensics selesai
+          konsep: false,           // Hanya aktif di Fase 1 (M1 hingga M7)
+          setA: false,             // Flag tuntas 30 soal Set A
+          setADone: 0,             // Jumlah riil soal Set A yang dibahas (0 hingga 30)
+          carryoverStatus: "none", // none | lanjut_pekan_depan | jadi_pr | dicukupkan
+          carryoverNote: "",       // Catatan nomor soal sisa (mis. Sisa No. 19 hingga 30)
+          setB: false,             // Flag tuntas 20 soal Set B
+          setBDone: 0,             // Jumlah riil soal Set B yang dikerjakan (0 hingga 20)
+          forensics: false,        // Audit Error Forensics selesai
           topics: w.topics.map(() => false),
           scoreA: "",
           scoreB: "",
@@ -786,49 +804,101 @@
           phaseFilter: "all",
           studentView: "both",
           expandedNotes: {},
+          reportMode: "single",          // 'single' | 'multi'
           reportStudent: "s1",
           reportWeek: 1,
+          reportMultiWeeks: [1, 2, 3, 4],
           reportIncludeSummary: true,
+          reportIncludeDetailCards: true,
           reportTheme: "auto"
         }
       };
     }
 
-    let appState = loadState();
+    // Normalisasi struktur data agar kompatibel dengan data cadangan versi sebelumnya
+    function normalizeLoadedState(parsed) {
+      const def = createDefaultState();
+      if (!parsed || !parsed.students || !parsed.students.s1 || !parsed.students.s2) {
+        return def;
+      }
+      if (typeof parsed.tutorName !== "string") parsed.tutorName = def.tutorName;
+
+      ["s1", "s2"].forEach(sid => {
+        const st = parsed.students[sid];
+        if (typeof st.name !== "string") st.name = def.students[sid].name;
+        if (typeof st.schedule !== "string") st.schedule = def.students[sid].schedule;
+        if (typeof st.parentName !== "string") st.parentName = "";
+        if (typeof st.parentWa !== "string") st.parentWa = "";
+        if (isNaN(Number(st.target))) st.target = 95;
+        if (!st.weeks) st.weeks = {};
+        if (!st.materi) st.materi = {};
+
+        RPP_WEEKS.forEach(w => {
+          const wd = st.weeks[w.week] || {};
+          const setADone = typeof wd.setADone === "number" ? Math.max(0, Math.min(30, wd.setADone)) : (wd.setA ? 30 : 0);
+          const setBDone = typeof wd.setBDone === "number" ? Math.max(0, Math.min(20, wd.setBDone)) : (wd.setB ? 20 : 0);
+          const carryoverStatus = CARRYOVER_OPTIONS[wd.carryoverStatus] ? wd.carryoverStatus : "none";
+          const topics = Array.isArray(wd.topics) && wd.topics.length === w.topics.length
+            ? wd.topics.map(Boolean)
+            : w.topics.map(() => false);
+
+          st.weeks[w.week] = {
+            konsep: !!wd.konsep,
+            setA: setADone >= 30 || (setADone > 0 && carryoverStatus === "dicukupkan"),
+            setADone,
+            carryoverStatus,
+            carryoverNote: typeof wd.carryoverNote === "string" ? wd.carryoverNote : "",
+            setB: setBDone >= 20,
+            setBDone,
+            forensics: !!wd.forensics,
+            topics,
+            scoreA: wd.scoreA !== undefined && wd.scoreA !== null ? String(wd.scoreA) : "",
+            scoreB: wd.scoreB !== undefined && wd.scoreB !== null ? String(wd.scoreB) : "",
+            errors: Array.isArray(wd.errors) ? wd.errors : [],
+            notes: typeof wd.notes === "string" ? wd.notes : ""
+          };
+        });
+
+        KISI_MATERI.forEach(m => {
+          const md = st.materi[m.id] || {};
+          st.materi[m.id] = { konsep: !!md.konsep, drilling: !!md.drilling };
+        });
+      });
+
+      parsed.ui = Object.assign({}, def.ui, parsed.ui || {});
+      if (!Array.isArray(parsed.ui.reportMultiWeeks) || parsed.ui.reportMultiWeeks.length === 0) {
+        parsed.ui.reportMultiWeeks = [1, 2, 3, 4];
+      }
+      if (!parsed.ui.expandedNotes || typeof parsed.ui.expandedNotes !== "object") {
+        parsed.ui.expandedNotes = {};
+      }
+      return parsed;
+    }
 
     function loadState() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
+        const raw = window.localStorage.getItem(STORAGE_KEY);
         if (!raw) return createDefaultState();
-        const parsed = JSON.parse(raw);
-        // Validasi struktur dasar agar aman dari versi korup atau versi lama
-        if (!parsed.students || !parsed.students.s1 || !parsed.students.s2) {
-          return createDefaultState();
-        }
-        if (typeof parsed.tutorName !== "string") parsed.tutorName = "Tutor Privat Matematika";
-        ["s1", "s2"].forEach(sid => {
-          if (typeof parsed.students[sid].parentName !== "string") parsed.students[sid].parentName = "";
-          if (typeof parsed.students[sid].parentWa !== "string") parsed.students[sid].parentWa = "";
-        });
-        if (!parsed.ui) parsed.ui = {};
-        if (!parsed.ui.reportStudent) parsed.ui.reportStudent = "s1";
-        if (!parsed.ui.reportWeek) parsed.ui.reportWeek = 1;
-        if (typeof parsed.ui.reportIncludeSummary !== "boolean") parsed.ui.reportIncludeSummary = true;
-        if (!parsed.ui.reportTheme) parsed.ui.reportTheme = "auto";
-        return parsed;
+        return normalizeLoadedState(JSON.parse(raw));
       } catch (e) {
-        console.error("Gagal memuat data tracker:", e);
+        storageAvailable = false;
         return createDefaultState();
       }
     }
 
+    let appState = loadState();
+
     function saveState() {
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+        storageAvailable = true;
         flashSaveIndicator();
       } catch (e) {
-        console.error("Gagal menyimpan ke localStorage:", e);
-        showToast("Gagal menyimpan otomatis (penyimpanan browser penuh).", "error");
+        storageAvailable = false;
+        const el = document.getElementById("saveIndicator");
+        if (el) {
+          el.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-amber-300"></span> Mode sesi (gunakan Cadangkan)`;
+        }
       }
     }
 
@@ -837,12 +907,14 @@
       if (!el) return;
       el.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-300 animate-ping"></span> Tersimpan`;
       setTimeout(() => {
-        el.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Tersimpan otomatis`;
+        if (storageAvailable && el) {
+          el.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Tersimpan otomatis`;
+        }
       }, 900);
     }
 
     // =========================================================================
-    // 4. HELPER PERHITUNGAN PROGRES & KATEGORI TKA
+    // 4. HELPER PERHITUNGAN PROGRES, CARRYOVER, & KATEGORI TKA
     // =========================================================================
     function getTkaCategory(score) {
       if (score === "" || score === null || isNaN(Number(score))) {
@@ -855,28 +927,43 @@
       return { label: "Kurang", badge: "bg-rose-50 text-rose-700 border-rose-200" };
     }
 
+    function isWeekPartialPending(wd) {
+      return wd.setADone > 0 && wd.setADone < 30 && wd.carryoverStatus !== "dicukupkan";
+    }
+
+    function isWeekSetADoneEffective(wd) {
+      return wd.setADone >= 30 || (wd.setADone > 0 && wd.carryoverStatus === "dicukupkan");
+    }
+
+    // Perhitungan progres proporsional sesuai realisasi jumlah soal Set A (/30) & Set B (/20)
     function getWeekChecklistCount(studentObj, weekNum) {
       const meta = RPP_WEEKS.find(w => w.week === weekNum);
-      const wData = studentObj.weeks[weekNum];
-      let total = meta.phase === 1 ? 4 : 3; // Fase 1: konsep, setA, setB, forensics; Fase 2: setA, setB, forensics
+      const wd = studentObj.weeks[weekNum];
+      const total = (meta.phase === 1 ? 4 : 3) + wd.topics.length;
       let done = 0;
-      if (meta.phase === 1 && wData.konsep) done++;
-      if (wData.setA) done++;
-      if (wData.setB) done++;
-      if (wData.forensics) done++;
 
-      // Sertakan subtopik rinci
-      total += wData.topics.length;
-      done += wData.topics.filter(Boolean).length;
+      if (meta.phase === 1 && wd.konsep) done += 1;
+      // Set A proporsional terhadap 30 soal (kecuali ditandai dicukupkan)
+      done += isWeekSetADoneEffective(wd) ? 1 : (Math.min(30, wd.setADone || 0) / 30);
+      // Set B proporsional terhadap 20 soal
+      done += Math.min(20, wd.setBDone || 0) / 20;
+      if (wd.forensics) done += 1;
+      done += wd.topics.filter(Boolean).length;
 
-      return { done, total, pct: Math.round((done / total) * 100) };
+      const pct = Math.min(100, Math.round((done / total) * 100));
+      const isComplete = done >= total - 0.001;
+      const doneDisplay = Number.isInteger(done) ? done : Number(done.toFixed(1));
+      return { done, doneDisplay, total, pct, isComplete };
     }
 
     function computeStudentStats(sid) {
       const s = appState.students[sid];
-      let totalRppChecks = 0;
-      let doneRppChecks = 0;
+      let totalRppPoints = 0;
+      let doneRppPoints = 0;
       let completedWeeks = 0;
+      let totalSetADone = 0;
+      let totalSetBDone = 0;
+      const pendingCarryovers = [];
 
       const scoresA = [];
       const scoresB = [];
@@ -884,11 +971,25 @@
 
       RPP_WEEKS.forEach(w => {
         const res = getWeekChecklistCount(s, w.week);
-        totalRppChecks += res.total;
-        doneRppChecks += res.done;
-        if (res.done === res.total) completedWeeks++;
+        totalRppPoints += res.total;
+        doneRppPoints += res.done;
+        if (res.isComplete) completedWeeks++;
 
         const wd = s.weeks[w.week];
+        totalSetADone += (wd.setADone || 0);
+        totalSetBDone += (wd.setBDone || 0);
+
+        if (isWeekPartialPending(wd)) {
+          pendingCarryovers.push({
+            week: w.week,
+            title: w.title,
+            done: wd.setADone,
+            remaining: 30 - wd.setADone,
+            status: wd.carryoverStatus,
+            note: wd.carryoverNote
+          });
+        }
+
         if (wd.scoreA !== "" && !isNaN(Number(wd.scoreA))) scoresA.push(Number(wd.scoreA));
         if (wd.scoreB !== "" && !isNaN(Number(wd.scoreB))) scoresB.push(Number(wd.scoreB));
         (wd.errors || []).forEach(err => {
@@ -904,7 +1005,7 @@
         if (md && md.drilling) materiDrillingDone++;
       });
 
-      const rppPct = totalRppChecks > 0 ? Math.round((doneRppChecks / totalRppChecks) * 100) : 0;
+      const rppPct = totalRppPoints > 0 ? Math.min(100, Math.round((doneRppPoints / totalRppPoints) * 100)) : 0;
       const materiTotalChecks = KISI_MATERI.length * 2;
       const materiPct = Math.round(((materiKonsepDone + materiDrillingDone) / materiTotalChecks) * 100);
 
@@ -915,9 +1016,10 @@
 
       return {
         rppPct,
-        doneRppChecks,
-        totalRppChecks,
         completedWeeks,
+        totalSetADone,
+        totalSetBDone,
+        pendingCarryovers,
         materiPct,
         materiKonsepDone,
         materiDrillingDone,
@@ -927,6 +1029,15 @@
         avgAll,
         errorCounts
       };
+    }
+
+    function getWeekCombinedScore(wd) {
+      const hasA = wd.scoreA !== "" && !isNaN(Number(wd.scoreA));
+      const hasB = wd.scoreB !== "" && !isNaN(Number(wd.scoreB));
+      if (hasA && hasB) return Number(((Number(wd.scoreA) + Number(wd.scoreB)) / 2).toFixed(1));
+      if (hasA) return Number(wd.scoreA);
+      if (hasB) return Number(wd.scoreB);
+      return null;
     }
 
     function escapeHtml(str) {
@@ -944,6 +1055,7 @@
     // =========================================================================
     function renderSummaryBar() {
       const container = document.getElementById("studentSummaryBar");
+      if (!container) return;
       const configs = [
         { sid: "s1", accentBg: "bg-indigo-600", lightBg: "bg-indigo-50", border: "border-indigo-200", text: "text-indigo-700", ring: "ring-indigo-100" },
         { sid: "s2", accentBg: "bg-teal-600", lightBg: "bg-teal-50", border: "border-teal-200", text: "text-teal-700", ring: "ring-teal-100" }
@@ -953,6 +1065,7 @@
         const s = appState.students[cfg.sid];
         const st = computeStudentStats(cfg.sid);
         const cat = getTkaCategory(st.avgAll);
+        const pendingTags = st.pendingCarryovers.map(p => `M${p.week} (-${p.remaining})`).join(", ");
 
         return `
           <div class="bg-white rounded-2xl p-4 shadow-sm border ${cfg.border} ring-1 ${cfg.ring} flex flex-col gap-3">
@@ -1001,11 +1114,24 @@
                 </div>
               </div>
             </div>
+
+            <!-- Bar Realisasi Soal Riil & Pengingat Tunggakan Sisa Soal -->
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 text-[11px]">
+              <div class="flex items-center gap-3 text-slate-600 font-medium">
+                <span>Set A: <strong class="text-slate-800">${st.totalSetADone}/450</strong> soal</span>
+                <span>Set B: <strong class="text-slate-800">${st.totalSetBDone}/300</strong> soal</span>
+              </div>
+              ${st.pendingCarryovers.length > 0
+                ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full font-bold bg-amber-100 text-amber-800 border border-amber-200">
+                    Sisa Set A: ${escapeHtml(pendingTags)}
+                  </span>`
+                : `<span class="text-emerald-700 font-semibold">Tidak ada tunggakan soal</span>`
+              }
+            </div>
           </div>
         `;
       }).join("");
 
-      // Update label tombol filter siswa di tab RPP
       const b1 = document.getElementById("viewS1Btn");
       const b2 = document.getElementById("viewS2Btn");
       if (b1) b1.textContent = `Hanya ${appState.students.s1.name}`;
@@ -1013,7 +1139,7 @@
     }
 
     // =========================================================================
-    // 6. RENDER TAB 1: TRACKER RPP 15 MINGGU (SIDE BY SIDE RPP + CEKLIS 2 SISWA)
+    // 6. RENDER TAB 1: TRACKER RPP 15 MINGGU (SIDE BY SIDE + REALISASI SOAL)
     // =========================================================================
     function renderStudentWeekPanel(sid, weekMeta) {
       const s = appState.students[sid];
@@ -1025,6 +1151,7 @@
             bg: "bg-indigo-50/45",
             border: "border-indigo-200/80",
             badge: "bg-indigo-600 text-white",
+            barFill: "bg-indigo-500",
             text: "text-indigo-700",
             checkClass: "check-s1",
             pillActive: "bg-indigo-600 text-white border-indigo-600",
@@ -1034,6 +1161,7 @@
             bg: "bg-teal-50/45",
             border: "border-teal-200/80",
             badge: "bg-teal-600 text-white",
+            barFill: "bg-teal-500",
             text: "text-teal-700",
             checkClass: "check-s2",
             pillActive: "bg-teal-600 text-white border-teal-600",
@@ -1044,6 +1172,14 @@
       const catB = getTkaCategory(wd.scoreB);
       const noteKey = `${sid}_w${weekMeta.week}`;
       const isNoteOpen = !!appState.ui.expandedNotes[noteKey];
+
+      const setADone = wd.setADone || 0;
+      const setBDone = wd.setBDone || 0;
+      const setARemaining = Math.max(0, 30 - setADone);
+      const setAPct = Math.round((setADone / 30) * 100);
+      const setBPct = Math.round((setBDone / 20) * 100);
+      const isPartialA = setADone > 0 && setADone < 30;
+      const isSetAChecked = isWeekSetADoneEffective(wd);
 
       const phase1KonsepItem = weekMeta.phase === 1
         ? `
@@ -1060,6 +1196,28 @@
             Fase 2: Tanpa Materi Penguatan Konsep (Drilling Murni)
           </div>
         `;
+
+      const carryoverBoxHtml = isPartialA
+        ? `
+          <div class="mt-2 p-2.5 rounded-xl bg-amber-50 border border-amber-200 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-bold text-amber-900">Tindak Lanjut Sisa ${setARemaining} Soal Set A</span>
+              <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-white text-amber-800 border border-amber-200">${setADone}/30 terbahas</span>
+            </div>
+            <select onchange="updateCarryover('${sid}', ${weekMeta.week}, 'carryoverStatus', this.value)"
+              class="w-full text-[11px] font-semibold rounded-lg border border-amber-300 bg-white px-2 py-1.5 text-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-400">
+              <option value="none" ${wd.carryoverStatus === "none" ? "selected" : ""}>Pilih status tindak lanjut sisa soal...</option>
+              <option value="lanjut_pekan_depan" ${wd.carryoverStatus === "lanjut_pekan_depan" ? "selected" : ""}>Dilanjut 15-20 mnt awal pekan depan (L3)</option>
+              <option value="jadi_pr" ${wd.carryoverStatus === "jadi_pr" ? "selected" : ""}>Dialihkan jadi PR mandiri (L1/L2)</option>
+              <option value="dicukupkan" ${wd.carryoverStatus === "dicukupkan" ? "selected" : ""}>Dicukupkan / diskip (dianggap tuntas)</option>
+            </select>
+            <input type="text" value="${escapeHtml(wd.carryoverNote)}"
+              onchange="updateCarryover('${sid}', ${weekMeta.week}, 'carryoverNote', this.value)"
+              placeholder="Catat nomor sisa, misal: Sisa No. 19 hingga 30 (Blok L3)"
+              class="w-full text-[11px] rounded-lg border border-amber-200 bg-white px-2.5 py-1.5 text-slate-700 focus:outline-none focus:ring-2 focus:ring-amber-400" />
+          </div>
+        `
+        : "";
 
       const topicItemsHtml = weekMeta.topics.map((tText, idx) => {
         const checked = !!wd.topics[idx];
@@ -1085,10 +1243,11 @@
       return `
         <div class="${theme.bg} rounded-2xl p-3.5 border ${theme.border} flex flex-col gap-3">
           <!-- Header Nama Siswa & Persentase Minggu -->
-          <div class="flex items-center justify-between gap-2">
-            <div class="flex items-center gap-2">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <div class="flex items-center gap-1.5 flex-wrap">
               <span class="px-2 py-0.5 rounded-lg text-[11px] font-bold ${theme.badge}">${escapeHtml(s.name)}</span>
               <span class="text-xs font-bold ${theme.text}">${prog.pct}%</span>
+              ${isWeekPartialPending(wd) ? `<span class="px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-amber-100 text-amber-800 border border-amber-200">Sisa ${setARemaining} soal</span>` : ""}
             </div>
             <div class="flex items-center gap-2 no-print">
               <button type="button" onclick="openWeeklyReport('${sid}', ${weekMeta.week})"
@@ -1099,28 +1258,69 @@
               </button>
               <button type="button" onclick="toggleAllWeekStudent('${sid}', ${weekMeta.week})"
                 class="text-[11px] font-semibold ${theme.text} hover:underline">
-                ${prog.done === prog.total ? "Batal Semua" : "Tandai Selesai"}
+                ${prog.isComplete ? "Batal Semua" : "Tandai Selesai"}
               </button>
             </div>
           </div>
 
-          <!-- Ceklis Alur Sesi Privat -->
+          <!-- Ceklis Alur Sesi Privat + Realisasi Jumlah Soal Riil -->
           <div class="space-y-1.5">
             ${phase1KonsepItem}
-            <label class="flex items-center gap-2.5 p-2 rounded-xl bg-white border border-slate-200/90 hover:border-slate-300 cursor-pointer transition">
-              <input type="checkbox" class="custom-check ${theme.checkClass}" ${wd.setA ? "checked" : ""}
-                onchange="toggleWeekCheck('${sid}', ${weekMeta.week}, 'setA', this.checked)" />
-              <span class="text-xs font-medium ${wd.setA ? "line-through text-slate-400" : "text-slate-700"}">
-                Set A: 30 Soal Sesi Les
-              </span>
-            </label>
-            <label class="flex items-center gap-2.5 p-2 rounded-xl bg-white border border-slate-200/90 hover:border-slate-300 cursor-pointer transition">
-              <input type="checkbox" class="custom-check ${theme.checkClass}" ${wd.setB ? "checked" : ""}
-                onchange="toggleWeekCheck('${sid}', ${weekMeta.week}, 'setB', this.checked)" />
-              <span class="text-xs font-medium ${wd.setB ? "line-through text-slate-400" : "text-slate-700"}">
-                Set B: 20 Soal PR Website
-              </span>
-            </label>
+
+            <!-- Set A: Realisasi / 30 Soal + Tindak Lanjut Sisa -->
+            <div class="p-2.5 rounded-xl bg-white border border-slate-200/90 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <label class="flex items-center gap-2 cursor-pointer">
+                  <input type="checkbox" class="custom-check ${theme.checkClass}" ${isSetAChecked ? "checked" : ""}
+                    onchange="toggleWeekCheck('${sid}', ${weekMeta.week}, 'setA', this.checked)" />
+                  <span class="text-xs font-semibold ${isSetAChecked ? "text-emerald-700" : "text-slate-700"}">
+                    Set A (Les)
+                  </span>
+                </label>
+                <div class="flex items-center gap-1">
+                  <input type="number" min="0" max="30" value="${setADone}"
+                    onchange="updateQuestionCount('${sid}', ${weekMeta.week}, 'setADone', this.value)"
+                    class="w-12 text-center text-xs font-bold text-slate-800 bg-slate-50 border border-slate-300 rounded-lg py-1 focus:outline-none focus:ring-2 focus:ring-indigo-400" />
+                  <span class="text-[11px] font-semibold text-slate-500">/ 30</span>
+                </div>
+              </div>
+              <div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
+                <div class="h-full ${isSetAChecked ? "bg-emerald-500" : theme.barFill} rounded-full transition-all" style="width: ${isSetAChecked ? 100 : setAPct}%"></div>
+              </div>
+              <div class="flex items-center justify-between gap-1 text-[10px] no-print">
+                <span class="text-slate-400">Isi cepat:</span>
+                <div class="flex items-center gap-1">
+                  <button type="button" onclick="updateQuestionCount('${sid}', ${weekMeta.week}, 'setADone', 15)" class="px-1.5 py-0.5 rounded bg-slate-100 hover:bg-slate-200 text-slate-600 font-semibold">15</button>
+                  <button type="button" onclick="updateQuestionCount('${sid}', ${weekMeta.week}, 'setADone', 20)" class="px-1.5 py-0.5 rounded bg-slate-100 hover:bg-slate-200 text-slate-600 font-semibold">20</button>
+                  <button type="button" onclick="updateQuestionCount('${sid}', ${weekMeta.week}, 'setADone', 25)" class="px-1.5 py-0.5 rounded bg-slate-100 hover:bg-slate-200 text-slate-600 font-semibold">25</button>
+                  <button type="button" onclick="updateQuestionCount('${sid}', ${weekMeta.week}, 'setADone', 30)" class="px-1.5 py-0.5 rounded bg-emerald-50 hover:bg-emerald-100 text-emerald-700 font-bold">30</button>
+                </div>
+              </div>
+              ${carryoverBoxHtml}
+            </div>
+
+            <!-- Set B: Realisasi / 20 Soal PR -->
+            <div class="p-2.5 rounded-xl bg-white border border-slate-200/90 space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <label class="flex items-center gap-2 cursor-pointer">
+                  <input type="checkbox" class="custom-check ${theme.checkClass}" ${setBDone >= 20 ? "checked" : ""}
+                    onchange="toggleWeekCheck('${sid}', ${weekMeta.week}, 'setB', this.checked)" />
+                  <span class="text-xs font-semibold ${setBDone >= 20 ? "text-emerald-700" : "text-slate-700"}">
+                    Set B (PR Web)
+                  </span>
+                </label>
+                <div class="flex items-center gap-1">
+                  <input type="number" min="0" max="20" value="${setBDone}"
+                    onchange="updateQuestionCount('${sid}', ${weekMeta.week}, 'setBDone', this.value)"
+                    class="w-12 text-center text-xs font-bold text-slate-800 bg-slate-50 border border-slate-300 rounded-lg py-1 focus:outline-none focus:ring-2 focus:ring-teal-400" />
+                  <span class="text-[11px] font-semibold text-slate-500">/ 20</span>
+                </div>
+              </div>
+              <div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
+                <div class="h-full ${setBDone >= 20 ? "bg-emerald-500" : theme.barFill} rounded-full transition-all" style="width: ${setBPct}%"></div>
+              </div>
+            </div>
+
             <label class="flex items-center gap-2.5 p-2 rounded-xl bg-white border border-slate-200/90 hover:border-slate-300 cursor-pointer transition">
               <input type="checkbox" class="custom-check ${theme.checkClass}" ${wd.forensics ? "checked" : ""}
                 onchange="toggleWeekCheck('${sid}', ${weekMeta.week}, 'forensics', this.checked)" />
@@ -1142,20 +1342,16 @@
           <div class="grid grid-cols-2 gap-2">
             <div class="bg-white rounded-xl p-2 border border-slate-200/90">
               <label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Skor Set A (Les)</label>
-              <div class="flex items-center gap-1.5">
-                <input type="number" min="0" max="100" step="0.1" value="${escapeHtml(wd.scoreA)}" placeholder="0 hingga 100"
-                  onchange="updateWeekScore('${sid}', ${weekMeta.week}, 'scoreA', this.value)"
-                  class="w-full text-xs font-bold text-slate-800 bg-slate-50 border border-slate-200 rounded-lg px-2 py-1.5 focus:outline-none focus:ring-2 focus:ring-indigo-400" />
-              </div>
+              <input type="number" min="0" max="100" step="0.1" value="${escapeHtml(wd.scoreA)}" placeholder="0 hingga 100"
+                onchange="updateWeekScore('${sid}', ${weekMeta.week}, 'scoreA', this.value)"
+                class="w-full text-xs font-bold text-slate-800 bg-slate-50 border border-slate-200 rounded-lg px-2 py-1.5 focus:outline-none focus:ring-2 focus:ring-indigo-400" />
               ${wd.scoreA !== "" ? `<span class="inline-block mt-1 text-[10px] font-semibold px-1.5 py-0.5 rounded border ${catA.badge}">${catA.label}</span>` : ""}
             </div>
             <div class="bg-white rounded-xl p-2 border border-slate-200/90">
               <label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Skor Set B (PR)</label>
-              <div class="flex items-center gap-1.5">
-                <input type="number" min="0" max="100" step="0.1" value="${escapeHtml(wd.scoreB)}" placeholder="0 hingga 100"
-                  onchange="updateWeekScore('${sid}', ${weekMeta.week}, 'scoreB', this.value)"
-                  class="w-full text-xs font-bold text-slate-800 bg-slate-50 border border-slate-200 rounded-lg px-2 py-1.5 focus:outline-none focus:ring-2 focus:ring-teal-400" />
-              </div>
+              <input type="number" min="0" max="100" step="0.1" value="${escapeHtml(wd.scoreB)}" placeholder="0 hingga 100"
+                onchange="updateWeekScore('${sid}', ${weekMeta.week}, 'scoreB', this.value)"
+                class="w-full text-xs font-bold text-slate-800 bg-slate-50 border border-slate-200 rounded-lg px-2 py-1.5 focus:outline-none focus:ring-2 focus:ring-teal-400" />
               ${wd.scoreB !== "" ? `<span class="inline-block mt-1 text-[10px] font-semibold px-1.5 py-0.5 rounded border ${catB.badge}">${catB.label}</span>` : ""}
             </div>
           </div>
@@ -1185,36 +1381,29 @@
 
     function renderRppView() {
       const container = document.getElementById("rppListContainer");
+      if (!container) return;
       const phaseFilter = appState.ui.phaseFilter;
       const studentView = appState.ui.studentView;
 
-      // Update gaya tombol filter
       ["all", "1", "2"].forEach(val => {
         const btnId = val === "all" ? "filterAll" : (val === "1" ? "filterP1" : "filterP2");
         const el = document.getElementById(btnId);
         if (!el) return;
-        if (phaseFilter === val) {
-          el.className = "px-3 py-1.5 rounded-lg text-xs font-semibold transition bg-navy-800 text-white shadow-sm";
-        } else {
-          el.className = "px-3 py-1.5 rounded-lg text-xs font-semibold transition bg-slate-100 text-slate-600 hover:bg-slate-200";
-        }
+        el.className = phaseFilter === val
+          ? "px-3 py-1.5 rounded-lg text-xs font-semibold transition bg-navy-800 text-white shadow-sm"
+          : "px-3 py-1.5 rounded-lg text-xs font-semibold transition bg-slate-100 text-slate-600 hover:bg-slate-200";
       });
 
       ["both", "s1", "s2"].forEach(val => {
         const btnId = val === "both" ? "viewBothBtn" : (val === "s1" ? "viewS1Btn" : "viewS2Btn");
         const el = document.getElementById(btnId);
         if (!el) return;
-        if (studentView === val) {
-          el.className = "px-3 py-1.5 rounded-lg text-xs font-semibold transition bg-indigo-600 text-white shadow-sm";
-        } else {
-          el.className = "px-3 py-1.5 rounded-lg text-xs font-semibold transition bg-slate-100 text-slate-600 hover:bg-slate-200";
-        }
+        el.className = studentView === val
+          ? "px-3 py-1.5 rounded-lg text-xs font-semibold transition bg-indigo-600 text-white shadow-sm"
+          : "px-3 py-1.5 rounded-lg text-xs font-semibold transition bg-slate-100 text-slate-600 hover:bg-slate-200";
       });
 
-      const filteredWeeks = RPP_WEEKS.filter(w => {
-        if (phaseFilter === "all") return true;
-        return String(w.phase) === phaseFilter;
-      });
+      const filteredWeeks = RPP_WEEKS.filter(w => phaseFilter === "all" || String(w.phase) === phaseFilter);
 
       container.innerHTML = filteredWeeks.map(w => {
         const isP1 = w.phase === 1;
@@ -1224,12 +1413,8 @@
 
         const rightGridCols = studentView === "both" ? "grid-cols-1 md:grid-cols-2" : "grid-cols-1";
         let panelsHtml = "";
-        if (studentView === "both" || studentView === "s1") {
-          panelsHtml += renderStudentWeekPanel("s1", w);
-        }
-        if (studentView === "both" || studentView === "s2") {
-          panelsHtml += renderStudentWeekPanel("s2", w);
-        }
+        if (studentView === "both" || studentView === "s1") panelsHtml += renderStudentWeekPanel("s1", w);
+        if (studentView === "both" || studentView === "s2") panelsHtml += renderStudentWeekPanel("s2", w);
 
         return `
           <article class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden print-break-avoid">
@@ -1293,6 +1478,7 @@
     // =========================================================================
     function renderMateriView() {
       const container = document.getElementById("materiContainer");
+      if (!container) return;
       const filterEl = document.getElementById("elementFilterSelect");
       const selectedEl = filterEl ? filterEl.value : "all";
       const s1 = appState.students.s1;
@@ -1368,7 +1554,245 @@
     }
 
     // =========================================================================
-    // 8B. RENDER TAB 4: GENERATOR LAPORAN MINGGUAN ORANG TUA (TERISOLASI PER SISWA)
+    // 8A. RENDER TAB 3: PERBANDINGAN & GRAFIK PROGRES 2 SISWA
+    // =========================================================================
+    function buildDualScoreTrendSvg() {
+      const s1 = appState.students.s1;
+      const s2 = appState.students.s2;
+      const W = 720, H = 250;
+      const padL = 42, padR = 24, padT = 22, padB = 34;
+      const chartW = W - padL - padR;
+      const chartH = H - padT - padB;
+
+      const xPos = idx => padL + (idx / 14) * chartW;
+      const yPos = val => padT + chartH - (Math.max(0, Math.min(100, val)) / 100) * chartH;
+
+      const pts1 = [];
+      const pts2 = [];
+      RPP_WEEKS.forEach((w, idx) => {
+        const v1 = getWeekCombinedScore(s1.weeks[w.week]);
+        const v2 = getWeekCombinedScore(s2.weeks[w.week]);
+        if (v1 !== null) pts1.push({ x: xPos(idx), y: yPos(v1), val: v1, week: w.week });
+        if (v2 !== null) pts2.push({ x: xPos(idx), y: yPos(v2), val: v2, week: w.week });
+      });
+
+      const gridLines = [0, 25, 50, 75, 100].map(v => `
+        <line x1="${padL}" y1="${yPos(v)}" x2="${W - padR}" y2="${yPos(v)}" stroke="#e2e8f0" stroke-width="1" />
+        <text x="${padL - 8}" y="${yPos(v) + 4}" text-anchor="end" font-size="10" fill="#64748b" font-family="Inter, sans-serif">${v}</text>
+      `).join("");
+
+      const xLabels = RPP_WEEKS.map((w, idx) => `
+        <text x="${xPos(idx)}" y="${H - 12}" text-anchor="middle" font-size="10" font-weight="600" fill="${w.phase === 1 ? "#334155" : "#b45309"}" font-family="Inter, sans-serif">M${w.week}</text>
+      `).join("");
+
+      const poly1 = pts1.length > 1 ? `<polyline fill="none" stroke="#4f46e5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="${pts1.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ")}" />` : "";
+      const poly2 = pts2.length > 1 ? `<polyline fill="none" stroke="#0d9488" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="${pts2.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ")}" />` : "";
+
+      const dots1 = pts1.map(p => `
+        <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4.5" fill="#4f46e5" stroke="#ffffff" stroke-width="2" />
+        <text x="${p.x.toFixed(1)}" y="${(p.y - 8).toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#3730a3">${p.val}</text>
+      `).join("");
+
+      const dots2 = pts2.map(p => `
+        <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4.5" fill="#0d9488" stroke="#ffffff" stroke-width="2" />
+        <text x="${p.x.toFixed(1)}" y="${(p.y + 15).toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#115e59">${p.val}</text>
+      `).join("");
+
+      const emptyNote = (pts1.length === 0 && pts2.length === 0)
+        ? `<text x="${W / 2}" y="${H / 2 + 4}" text-anchor="middle" font-size="12" font-weight="600" fill="#94a3b8" font-family="Inter, sans-serif">Belum ada skor yang diinput pada Tracker RPP 15 Minggu</text>`
+        : "";
+
+      return `
+        <svg viewBox="0 0 ${W} ${H}" class="w-full h-auto block">
+          <!-- Area Fase 2 -->
+          <rect x="${xPos(6.5).toFixed(1)}" y="${padT}" width="${(W - padR - xPos(6.5)).toFixed(1)}" height="${chartH}" fill="#fffbeb" fill-opacity="0.55" />
+          ${gridLines}
+          <!-- Garis Target Istimewa 95 -->
+          <line x1="${padL}" y1="${yPos(95)}" x2="${W - padR}" y2="${yPos(95)}" stroke="#10b981" stroke-width="1.5" stroke-dasharray="5,4" />
+          <text x="${W - padR}" y="${yPos(95) - 5}" text-anchor="end" font-size="9.5" font-weight="700" fill="#059669" font-family="Inter, sans-serif">Target Istimewa (95)</text>
+          <!-- Garis Batas Baik 56.67 -->
+          <line x1="${padL}" y1="${yPos(56.67)}" x2="${W - padR}" y2="${yPos(56.67)}" stroke="#93c5fd" stroke-width="1" stroke-dasharray="3,4" />
+          ${xLabels}
+          ${poly1}
+          ${poly2}
+          ${dots1}
+          ${dots2}
+          ${emptyNote}
+        </svg>
+      `;
+    }
+
+    function renderAnalitikView() {
+      const container = document.getElementById("analitikContainer");
+      if (!container) return;
+      const s1 = appState.students.s1;
+      const s2 = appState.students.s2;
+      const st1 = computeStudentStats("s1");
+      const st2 = computeStudentStats("s2");
+
+      const elements = ["Bilangan", "Aljabar", "Geometri & Pengukuran", "Data & Peluang"];
+      const elementBarsHtml = elements.map(elName => {
+        const items = KISI_MATERI.filter(m => m.element === elName);
+        const calc = sObj => {
+          let d = 0;
+          items.forEach(m => {
+            if (sObj.materi[m.id]?.konsep) d++;
+            if (sObj.materi[m.id]?.drilling) d++;
+          });
+          return Math.round((d / (items.length * 2)) * 100);
+        };
+        const p1 = calc(s1);
+        const p2 = calc(s2);
+        return `
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
+            <div class="text-xs font-bold text-slate-800">${escapeHtml(elName)}</div>
+            <div class="space-y-1.5">
+              <div>
+                <div class="flex justify-between text-[11px] mb-1">
+                  <span class="font-semibold text-indigo-700">${escapeHtml(s1.name)}</span>
+                  <span class="font-bold text-indigo-700">${p1}%</span>
+                </div>
+                <div class="w-full h-2 bg-white rounded-full overflow-hidden border border-indigo-100">
+                  <div class="h-full bg-indigo-600 rounded-full" style="width:${p1}%"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between text-[11px] mb-1">
+                  <span class="font-semibold text-teal-700">${escapeHtml(s2.name)}</span>
+                  <span class="font-bold text-teal-700">${p2}%</span>
+                </div>
+                <div class="w-full h-2 bg-white rounded-full overflow-hidden border border-teal-100">
+                  <div class="h-full bg-teal-600 rounded-full" style="width:${p2}%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      const renderStudentAuditCard = (sid, st, colorCfg) => {
+        const s = appState.students[sid];
+        const errRows = ERROR_TYPES.map(et => `
+          <div class="flex items-center justify-between text-xs py-1.5 border-b border-slate-100 last:border-0">
+            <span class="text-slate-600 font-medium">${et.label}</span>
+            <span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${st.errorCounts[et.key] > 0 ? "bg-amber-100 text-amber-800" : "bg-slate-100 text-slate-500"}">
+              ${st.errorCounts[et.key]} temuan
+            </span>
+          </div>
+        `).join("");
+
+        const pendingList = st.pendingCarryovers.length > 0
+          ? st.pendingCarryovers.map(p => `
+              <li class="p-2 rounded-lg bg-amber-50 border border-amber-200 text-xs">
+                <div class="flex items-center justify-between font-bold text-amber-900">
+                  <span>Minggu ${p.week}: ${escapeHtml(p.title)}</span>
+                  <span>${p.done}/30 (-${p.remaining})</span>
+                </div>
+                <div class="text-[11px] text-amber-800 mt-0.5">
+                  Status: <strong>${escapeHtml(CARRYOVER_OPTIONS[p.status]?.label || "Belum ditentukan")}</strong>
+                  ${p.note ? ` • ${escapeHtml(p.note)}` : ""}
+                </div>
+              </li>
+            `).join("")
+          : `<li class="text-xs text-emerald-700 font-medium bg-emerald-50 border border-emerald-200 rounded-lg p-2.5">Semua sesi Set A yang sudah dimulai tuntas tanpa tunggakan sisa soal.</li>`;
+
+        return `
+          <div class="bg-white rounded-2xl p-4 sm:p-5 border ${colorCfg.border} shadow-sm space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-bold text-slate-900 flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full ${colorCfg.dot}"></span>
+                Audit Forensik & Tunggakan: ${escapeHtml(s.name)}
+              </h3>
+              <span class="text-xs font-bold ${colorCfg.text}">Set A: ${st.totalSetADone}/450 • Set B: ${st.totalSetBDone}/300</span>
+            </div>
+            <div>
+              <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">Rekap Error Forensics</div>
+              <div class="bg-slate-50 rounded-xl px-3 py-1 border border-slate-200">${errRows}</div>
+            </div>
+            <div>
+              <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">Daftar Sisa Soal Set A (Carryover)</div>
+              <ul class="space-y-1.5">${pendingList}</ul>
+            </div>
+          </div>
+        `;
+      };
+
+      const recapRows = RPP_WEEKS.map(w => {
+        const w1 = s1.weeks[w.week];
+        const w2 = s2.weeks[w.week];
+        const p1 = getWeekChecklistCount(s1, w.week).pct;
+        const p2 = getWeekChecklistCount(s2, w.week).pct;
+        return `
+          <tr class="border-t border-slate-100 hover:bg-slate-50 text-xs">
+            <td class="py-2.5 px-3 font-bold text-slate-800 whitespace-nowrap">M${w.week}</td>
+            <td class="py-2.5 px-3 text-slate-700">${escapeHtml(w.title)}</td>
+            <td class="py-2.5 px-3 text-center bg-indigo-50/30 font-semibold text-indigo-800">${w1.setADone}/30 • ${w1.setBDone}/20</td>
+            <td class="py-2.5 px-3 text-center bg-indigo-50/30 font-bold text-slate-800">${w1.scoreA || "—"} / ${w1.scoreB || "—"} <span class="text-[10px] text-indigo-600">(${p1}%)</span></td>
+            <td class="py-2.5 px-3 text-center bg-teal-50/30 font-semibold text-teal-800">${w2.setADone}/30 • ${w2.setBDone}/20</td>
+            <td class="py-2.5 px-3 text-center bg-teal-50/30 font-bold text-slate-800">${w2.scoreA || "—"} / ${w2.scoreB || "—"} <span class="text-[10px] text-teal-600">(${p2}%)</span></td>
+          </tr>
+        `;
+      }).join("");
+
+      container.innerHTML = `
+        <!-- Grafik Tren Skor 2 Siswa -->
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+            <div>
+              <h2 class="text-base font-bold text-slate-900">Grafik Tren Skor Mingguan (Set A & Set B)</h2>
+              <p class="text-xs text-slate-500">Perbandingan capaian skor mingguan kedua siswa terhadap target kategori Istimewa (&ge;95). Area krem menandai Fase 2 Drilling Murni (M8 hingga M15).</p>
+            </div>
+            <div class="flex items-center gap-3 text-xs font-bold">
+              <span class="inline-flex items-center gap-1.5 text-indigo-700"><span class="w-3 h-3 rounded-full bg-indigo-600"></span>${escapeHtml(s1.name)}</span>
+              <span class="inline-flex items-center gap-1.5 text-teal-700"><span class="w-3 h-3 rounded-full bg-teal-600"></span>${escapeHtml(s2.name)}</span>
+            </div>
+          </div>
+          <div class="overflow-x-auto">
+            <div class="min-w-[540px]">${buildDualScoreTrendSvg()}</div>
+          </div>
+        </div>
+
+        <!-- Peta 4 Elemen Kemendikdasmen Berdampingan -->
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-3">
+          <h3 class="text-sm sm:text-base font-bold text-slate-900">Perbandingan Penguasaan 4 Elemen Kemendikdasmen</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            ${elementBarsHtml}
+          </div>
+        </div>
+
+        <!-- Rekap Error Forensics & Daftar Tunggakan -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          ${renderStudentAuditCard("s1", st1, { border: "border-indigo-200", dot: "bg-indigo-600", text: "text-indigo-700" })}
+          ${renderStudentAuditCard("s2", st2, { border: "border-teal-200", dot: "bg-teal-600", text: "text-teal-700" })}
+        </div>
+
+        <!-- Tabel Rekap 15 Pertemuan -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="px-5 py-3.5 bg-navy-800 text-white flex items-center justify-between">
+            <h3 class="text-sm font-bold">Tabel Rekap Realisasi & Skor 15 Minggu</h3>
+            <span class="text-xs text-slate-300">Format: Soal Set A/30 • Set B/20 | Skor A / B</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse min-w-[680px]">
+              <thead>
+                <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase text-slate-500">
+                  <th class="py-2.5 px-3">Mgg</th>
+                  <th class="py-2.5 px-3">Topik RPP</th>
+                  <th class="py-2.5 px-3 text-center bg-indigo-50/70 text-indigo-800">${escapeHtml(s1.name)} (Soal)</th>
+                  <th class="py-2.5 px-3 text-center bg-indigo-50/70 text-indigo-800">${escapeHtml(s1.name)} (Skor A/B)</th>
+                  <th class="py-2.5 px-3 text-center bg-teal-50/70 text-teal-800">${escapeHtml(s2.name)} (Soal)</th>
+                  <th class="py-2.5 px-3 text-center bg-teal-50/70 text-teal-800">${escapeHtml(s2.name)} (Skor A/B)</th>
+                </tr>
+              </thead>
+              <tbody>${recapRows}</tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 8B. RENDER TAB 4: LAPORAN ORANG TUA (TUNGGAL & GABUNGAN MULTI MINGGU PDF)
     // =========================================================================
     function formatIndonesianDate() {
       try {
@@ -1389,6 +1813,22 @@
       return digits;
     }
 
+    function formatWeekRangeLabel(weeksArr) {
+      const sorted = [...weeksArr].sort((a, b) => a - b);
+      if (sorted.length === 0) return "Belum dipilih";
+      if (sorted.length === 1) return `Minggu ${sorted[0]}`;
+      // Cek apakah berurutan rapat
+      let contiguous = true;
+      for (let i = 1; i < sorted.length; i++) {
+        if (sorted[i] !== sorted[i - 1] + 1) {
+          contiguous = false;
+          break;
+        }
+      }
+      if (contiguous) return `Minggu ${sorted[0]} hingga ${sorted[sorted.length - 1]}`;
+      return `Minggu ${sorted.join(", ")}`;
+    }
+
     function buildWaReportText(sid, weekNum, includeSummary) {
       const s = appState.students[sid];
       const meta = RPP_WEEKS.find(w => w.week === Number(weekNum)) || RPP_WEEKS[0];
@@ -1405,6 +1845,17 @@
         ? "Fase 1: Penguatan Fondasi & Konsep"
         : "Fase 2: Intensive Drilling Soal TKA";
 
+      const setADone = wd.setADone || 0;
+      const setBDone = wd.setBDone || 0;
+      const setAStatusText = setADone >= 30
+        ? "Tuntas 30/30 soal"
+        : (setADone > 0
+          ? `${setADone}/30 soal (${CARRYOVER_OPTIONS[wd.carryoverStatus]?.label || "Masih ada sisa"}${wd.carryoverNote ? `, ${wd.carryoverNote}` : ""})`
+          : "Belum dimulai (0/30 soal)");
+      const setBStatusText = setBDone >= 20
+        ? "Tuntas 20/20 soal"
+        : (setBDone > 0 ? `${setBDone}/20 soal dikerjakan` : "Belum / Menunggu (0/20 soal)");
+
       const lines = [];
       lines.push(`*LAPORAN PERKEMBANGAN MINGGUAN*`);
       lines.push(`*Program Intensif TKA Matematika SMP (Minggu ${meta.week} dari 15)*`);
@@ -1413,15 +1864,15 @@
       lines.push(greeting);
       lines.push(`Berikut kami sampaikan laporan progres belajar *${s.name}* pada pertemuan *Minggu ${meta.week}*:`);
       lines.push(``);
-      lines.push(`*1. Materi & Pelaksanaan Sesi*`);
+      lines.push(`*1. Materi & Realisasi Sesi*`);
       lines.push(`• Tahap: ${phaseLabel}`);
       lines.push(`• Topik: ${meta.title} (${meta.element})`);
       lines.push(`• Ketercapaian Sesi Minggu ${meta.week}: ${prog.pct}%`);
       if (meta.phase === 1) {
         lines.push(`  - Penguatan Konsep (30 mnt): ${wd.konsep ? "Selesai" : "Belum"}`);
       }
-      lines.push(`  - Latihan Set A (30 Soal Sesi Les): ${wd.setA ? "Selesai" : "Belum"}`);
-      lines.push(`  - Tugas PR Set B (20 Soal Website): ${wd.setB ? "Sudah Dikerjakan" : "Belum / Menunggu"}`);
+      lines.push(`  - Latihan Set A (Sesi Les): ${setAStatusText}`);
+      lines.push(`  - Tugas PR Set B (Website): ${setBStatusText}`);
       lines.push(`  - Audit Pembahasan & Evaluasi: ${wd.forensics ? "Selesai" : "Belum"}`);
       lines.push(``);
 
@@ -1467,7 +1918,7 @@
 
       if (nextMeta) {
         lines.push(`*Rencana Pertemuan Berikutnya (Minggu ${nextMeta.week}):*`);
-        lines.push(`${nextMeta.title} (${nextMeta.element}). Mohon dukungan Bapak/Ibu agar ${s.name} menuntaskan 20 soal PR Set B sebelum jadwal les berikutnya.`);
+        lines.push(`${nextMeta.title} (${nextMeta.element}). Mohon dukungan Bapak/Ibu agar ${s.name} menuntaskan PR Set B sebelum jadwal les berikutnya.`);
       } else {
         lines.push(`*Penutup Program:* Seluruh rangkaian 15 minggu persiapan TKA Matematika SMP telah rampung. Semoga ${s.name} meraih hasil Istimewa pada hari ujian.`);
       }
@@ -1477,6 +1928,78 @@
       lines.push(`Hormat kami,`);
       lines.push(`*${appState.tutorName || "Tutor Privat Matematika"}*`);
 
+      return lines.join("\n");
+    }
+
+    function buildMultiWaReportText(sid, weeksArr, includeSummary) {
+      const s = appState.students[sid];
+      const sorted = [...weeksArr].sort((a, b) => a - b);
+      const periodLabel = formatWeekRangeLabel(sorted);
+      const st = computeStudentStats(sid);
+
+      const greeting = s.parentName
+        ? `Yth. ${s.parentName} (Orang Tua/Wali dari ${s.name}),`
+        : `Yth. Bapak/Ibu Orang Tua/Wali dari ${s.name},`;
+
+      let sumA = 0, cntA = 0, sumB = 0, cntB = 0, totSoalA = 0, totSoalB = 0, sumPct = 0;
+      const errSet = new Set();
+
+      const detailLines = sorted.map(wNum => {
+        const meta = RPP_WEEKS.find(w => w.week === wNum);
+        const wd = s.weeks[wNum];
+        const prog = getWeekChecklistCount(s, wNum);
+        sumPct += prog.pct;
+        totSoalA += (wd.setADone || 0);
+        totSoalB += (wd.setBDone || 0);
+        if (wd.scoreA !== "" && !isNaN(Number(wd.scoreA))) { sumA += Number(wd.scoreA); cntA++; }
+        if (wd.scoreB !== "" && !isNaN(Number(wd.scoreB))) { sumB += Number(wd.scoreB); cntB++; }
+        (wd.errors || []).forEach(e => errSet.add(e));
+
+        const sisaInfo = isWeekPartialPending(wd)
+          ? ` | Sisa ${30 - wd.setADone} soal (${CARRYOVER_OPTIONS[wd.carryoverStatus]?.short || "tindak lanjut"})`
+          : "";
+        return `• *M${wNum} (${meta.title}):* Progres ${prog.pct}% | Set A ${wd.setADone}/30 (Skor: ${wd.scoreA || "-"}) | Set B ${wd.setBDone}/20 (Skor: ${wd.scoreB || "-"})${sisaInfo}`;
+      });
+
+      const avgPct = sorted.length ? Math.round(sumPct / sorted.length) : 0;
+      const avgA = cntA ? (sumA / cntA).toFixed(1) : null;
+      const avgB = cntB ? (sumB / cntB).toFixed(1) : null;
+
+      const lines = [];
+      lines.push(`*LAPORAN GABUNGAN PERKEMBANGAN BELAJAR*`);
+      lines.push(`*Program Intensif TKA Matematika SMP (${periodLabel})*`);
+      lines.push(`Tanggal: ${formatIndonesianDate()}`);
+      lines.push(``);
+      lines.push(greeting);
+      lines.push(`Berikut rangkuman progres belajar *${s.name}* untuk periode *${periodLabel}* (${sorted.length} pertemuan):`);
+      lines.push(``);
+      lines.push(`*1. Ringkasan Capaian Periode*`);
+      lines.push(`• Rata Rata Ketercapaian Sesi: *${avgPct}%*`);
+      lines.push(`• Total Soal Terbahas: Set A *${totSoalA}/${sorted.length * 30}* soal | PR Set B *${totSoalB}/${sorted.length * 20}* soal`);
+      lines.push(`• Rerata Skor Set A: ${avgA !== null ? `*${avgA}* (${getTkaCategory(avgA).label})` : "Belum ada skor"}`);
+      lines.push(`• Rerata Skor Set B: ${avgB !== null ? `*${avgB}* (${getTkaCategory(avgB).label})` : "Belum ada skor"}`);
+      lines.push(``);
+      lines.push(`*2. Rincian per Pertemuan*`);
+      detailLines.forEach(l => lines.push(l));
+      lines.push(``);
+      lines.push(`*3. Fokus Evaluasi & Penguatan*`);
+      if (errSet.size > 0) {
+        Array.from(errSet).forEach(k => {
+          if (ERROR_PARENT_DESC[k]) lines.push(`• ${ERROR_PARENT_DESC[k]}`);
+        });
+      } else {
+        lines.push(`• Perkembangan konsep dan ketelitian pengerjaan soal selama periode ini berjalan sangat baik.`);
+      }
+      lines.push(``);
+      if (includeSummary) {
+        lines.push(`*4. Status Kumulatif Program 15 Minggu*`);
+        lines.push(`• Progres RPP Keseluruhan: ${st.rppPct}% (${st.completedWeeks}/15 minggu tuntas)`);
+        lines.push(`• Penguasaan Kisi Kisi Kemendikdasmen: ${st.materiPct}% (Target Skor Akhir: ${s.target})`);
+        lines.push(``);
+      }
+      lines.push(`Terima kasih atas pendampingan Bapak/Ibu.`);
+      lines.push(`Hormat kami,`);
+      lines.push(`*${appState.tutorName || "Tutor Privat Matematika"}*`);
       return lines.join("\n");
     }
 
@@ -1549,12 +2072,12 @@
             stroke-dasharray="${circ.toFixed(2)}"
             stroke-dashoffset="${dashOffset.toFixed(2)}"
             transform="rotate(-90 31 31)" />
-          <text x="31" y="35" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="800" fill="${hasVal ? "#0f172a" : "#94a3b8"}">${escapeHtml(displayText)}</text>
+          <text x="31" y="35" text-anchor="middle" font-family="Inter, sans-serif" font-size="12.5" font-weight="800" fill="${hasVal ? "#0f172a" : "#94a3b8"}">${escapeHtml(displayText)}</text>
         </svg>
       `;
     }
 
-    // Helper SVG Progress Bar (tetap tercetak penuh warna meskipun Background Graphics dimatikan)
+    // Helper SVG Progress Bar
     function buildSvgProgressBar(pct, fillHex, trackHex = "#e2e8f0") {
       const clamped = Math.max(0, Math.min(100, Number(pct) || 0));
       return `
@@ -1565,7 +2088,68 @@
       `;
     }
 
-    // Warna kategori TKA yang tegas untuk cetak PDF
+    // Grafik Tren Skor 1 Siswa untuk Laporan Gabungan PDF
+    function buildSingleStudentTrendSvg(sid, weeksArr, theme) {
+      const s = appState.students[sid];
+      const sorted = [...weeksArr].sort((a, b) => a - b);
+      const W = 680, H = 175;
+      const padL = 38, padR = 24, padT = 18, padB = 28;
+      const chartW = W - padL - padR;
+      const chartH = H - padT - padB;
+
+      const xPos = i => sorted.length <= 1 ? padL + chartW / 2 : padL + (i / (sorted.length - 1)) * chartW;
+      const yPos = v => padT + chartH - (Math.max(0, Math.min(100, v)) / 100) * chartH;
+
+      const ptsA = [];
+      const ptsB = [];
+      sorted.forEach((wNum, idx) => {
+        const wd = s.weeks[wNum];
+        if (wd.scoreA !== "" && !isNaN(Number(wd.scoreA))) ptsA.push({ x: xPos(idx), y: yPos(Number(wd.scoreA)), val: Number(wd.scoreA) });
+        if (wd.scoreB !== "" && !isNaN(Number(wd.scoreB))) ptsB.push({ x: xPos(idx), y: yPos(Number(wd.scoreB)), val: Number(wd.scoreB) });
+      });
+
+      const grid = [0, 50, 100].map(v => `
+        <line x1="${padL}" y1="${yPos(v)}" x2="${W - padR}" y2="${yPos(v)}" stroke="#e2e8f0" stroke-width="1" />
+        <text x="${padL - 7}" y="${yPos(v) + 3.5}" text-anchor="end" font-size="9.5" fill="#64748b" font-family="Inter, sans-serif">${v}</text>
+      `).join("");
+
+      const xLabels = sorted.map((wNum, idx) => `
+        <text x="${xPos(idx).toFixed(1)}" y="${H - 8}" text-anchor="middle" font-size="10" font-weight="700" fill="#334155" font-family="Inter, sans-serif">M${wNum}</text>
+      `).join("");
+
+      const lineA = ptsA.length > 1 ? `<polyline fill="none" stroke="${theme.accent}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="${ptsA.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ")}" />` : "";
+      const lineB = ptsB.length > 1 ? `<polyline fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-dasharray="5,3" stroke-linecap="round" stroke-linejoin="round" points="${ptsB.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ")}" />` : "";
+
+      const dotsA = ptsA.map(p => `
+        <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4.5" fill="${theme.accent}" stroke="#ffffff" stroke-width="2" />
+        <text x="${p.x.toFixed(1)}" y="${(p.y - 7).toFixed(1)}" text-anchor="middle" font-size="9" font-weight="800" fill="${theme.accentText}">${p.val}</text>
+      `).join("");
+
+      const dotsB = ptsB.map(p => `
+        <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4" fill="#f59e0b" stroke="#ffffff" stroke-width="1.8" />
+        <text x="${p.x.toFixed(1)}" y="${(p.y + 13).toFixed(1)}" text-anchor="middle" font-size="9" font-weight="800" fill="#b45309">${p.val}</text>
+      `).join("");
+
+      const emptyMsg = (ptsA.length === 0 && ptsB.length === 0)
+        ? `<text x="${W / 2}" y="${H / 2 + 4}" text-anchor="middle" font-size="11" font-weight="600" fill="#94a3b8" font-family="Inter, sans-serif">Belum ada skor pada minggu yang dipilih</text>`
+        : "";
+
+      return `
+        <svg viewBox="0 0 ${W} ${H}" class="w-full h-auto block">
+          <rect x="${padL}" y="${padT}" width="${chartW}" height="${chartH}" rx="6" fill="#f8fafc" />
+          ${grid}
+          <line x1="${padL}" y1="${yPos(95)}" x2="${W - padR}" y2="${yPos(95)}" stroke="#10b981" stroke-width="1.4" stroke-dasharray="4,3" />
+          <text x="${W - padR - 2}" y="${yPos(95) - 4}" text-anchor="end" font-size="8.5" font-weight="700" fill="#059669" font-family="Inter, sans-serif">Target Istimewa (95)</text>
+          ${xLabels}
+          ${lineA}
+          ${lineB}
+          ${dotsA}
+          ${dotsB}
+          ${emptyMsg}
+        </svg>
+      `;
+    }
+
     function getTkaColorStyle(score) {
       if (score === "" || score === null || isNaN(Number(score))) {
         return { label: "Belum ada skor", hex: "#94a3b8", track: "#e2e8f0", bg: "#f8fafc", border: "#cbd5e1", text: "#475569" };
@@ -1577,19 +2161,7 @@
       return { label: "Kurang", hex: "#e11d48", track: "#ffe4e6", bg: "#fff1f2", border: "#fda4af", text: "#be123c" };
     }
 
-    function buildFormalReportCardHtml(sid, weekNum, includeSummary) {
-      const s = appState.students[sid];
-      const meta = RPP_WEEKS.find(w => w.week === Number(weekNum)) || RPP_WEEKS[0];
-      const nextMeta = RPP_WEEKS.find(w => w.week === Number(weekNum) + 1) || null;
-      const wd = s.weeks[meta.week];
-      const prog = getWeekChecklistCount(s, meta.week);
-      const st = computeStudentStats(sid);
-      const theme = resolveReportTheme(sid);
-      const catA = getTkaColorStyle(wd.scoreA);
-      const catB = getTkaColorStyle(wd.scoreB);
-      const gradId = `hdrGrad_${sid}_${meta.week}_${Math.floor(Math.random() * 10000)}`;
-
-      // Palet warna berbeda untuk masing masing 4 elemen Kemendikdasmen
+    function build4ElementsGridHtml(s) {
       const elementPalette = [
         { name: "Bilangan", hex: "#4f46e5", track: "#e0e7ff", bg: "#eef2ff", text: "#3730a3" },
         { name: "Aljabar", hex: "#7c3aed", track: "#ede9fe", bg: "#f5f3ff", text: "#5b21b6" },
@@ -1597,12 +2169,12 @@
         { name: "Data & Peluang", hex: "#d97706", track: "#fef3c7", bg: "#fffbeb", text: "#b45309" }
       ];
 
-      const elementSummaryHtml = elementPalette.map(el => {
+      return elementPalette.map(el => {
         const items = KISI_MATERI.filter(m => m.element === el.name);
         let done = 0;
         items.forEach(m => {
-          if (s.materi[m.id].konsep) done++;
-          if (s.materi[m.id].drilling) done++;
+          if (s.materi[m.id]?.konsep) done++;
+          if (s.materi[m.id]?.drilling) done++;
         });
         const pct = Math.round((done / (items.length * 2)) * 100);
         return `
@@ -1615,6 +2187,26 @@
           </div>
         `;
       }).join("");
+    }
+
+    // Kartu Laporan 1 Minggu (Penuh Warna SVG)
+    function buildFormalReportCardHtml(sid, weekNum, includeSummary, extraClass = "") {
+      const s = appState.students[sid];
+      const meta = RPP_WEEKS.find(w => w.week === Number(weekNum)) || RPP_WEEKS[0];
+      const nextMeta = RPP_WEEKS.find(w => w.week === Number(weekNum) + 1) || null;
+      const wd = s.weeks[meta.week];
+      const prog = getWeekChecklistCount(s, meta.week);
+      const st = computeStudentStats(sid);
+      const theme = resolveReportTheme(sid);
+      const catA = getTkaColorStyle(wd.scoreA);
+      const catB = getTkaColorStyle(wd.scoreB);
+      const gradId = `hdrGrad_${sid}_${meta.week}_${Math.floor(Math.random() * 100000)}`;
+
+      const setADone = wd.setADone || 0;
+      const setBDone = wd.setBDone || 0;
+      const isSetADoneEff = isWeekSetADoneEffective(wd);
+      const isPartialA = setADone > 0 && setADone < 30;
+      const coMeta = CARRYOVER_OPTIONS[wd.carryoverStatus] || CARRYOVER_OPTIONS.none;
 
       const topicListHtml = meta.topics.map((t, i) => {
         const ok = !!wd.topics[i];
@@ -1653,16 +2245,22 @@
           </li>
         `;
 
-      const statusChip = (label, done) => `
-        <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold border"
-          style="background-color:${done ? "#d1fae5" : "#f1f5f9"}; color:${done ? "#065f46" : "#475569"}; border-color:${done ? "#6ee7b7" : "#cbd5e1"};">
-          <span>${done ? "✓" : "○"}</span> ${label}
-        </span>
-      `;
+      const statusChip = (label, done, isWarn = false) => {
+        const bg = done ? "#d1fae5" : (isWarn ? "#fef3c7" : "#f1f5f9");
+        const col = done ? "#065f46" : (isWarn ? "#92400e" : "#475569");
+        const brd = done ? "#6ee7b7" : (isWarn ? "#fcd34d" : "#cbd5e1");
+        const icon = done ? "✓" : (isWarn ? "◔" : "○");
+        return `
+          <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold border"
+            style="background-color:${bg}; color:${col}; border-color:${brd};">
+            <span>${icon}</span> ${escapeHtml(label)}
+          </span>
+        `;
+      };
 
       return `
-        <div class="report-color-preserve bg-white rounded-2xl overflow-hidden shadow-md border-2" style="border-color:${theme.accentBorder};">
-          <!-- KOP LAPORAN BERWARNA BERBASIS SVG GRADIENT (DIJAMIN TERCETAK BERWARNA) -->
+        <div class="report-color-preserve print-break-avoid ${extraClass} bg-white rounded-2xl overflow-hidden shadow-md border-2" style="border-color:${theme.accentBorder};">
+          <!-- KOP LAPORAN BERWARNA BERBASIS SVG GRADIENT -->
           <div class="relative overflow-hidden">
             <svg viewBox="0 0 800 112" preserveAspectRatio="none" class="absolute inset-0 w-full h-full block">
               <defs>
@@ -1700,7 +2298,7 @@
           </div>
 
           <div class="p-5 space-y-4">
-            <!-- IDENTITAS SISWA (KARTU BERWARNA DENGAN AKSEN TEPI TEBAL) -->
+            <!-- IDENTITAS SISWA -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3.5 rounded-xl border-l-4 border"
               style="background-color:${theme.accentLight}; border-color:${theme.accentBorder}; border-left-color:${theme.accent};">
               <div class="text-xs space-y-1">
@@ -1721,23 +2319,21 @@
               </div>
             </div>
 
-            <!-- 3 KARTU VISUAL SKOR & KETERCAPAIAN (CINCIN SVG BERWARNA) -->
+            <!-- 3 KARTU VISUAL SKOR & KETERCAPAIAN -->
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              <!-- Ketercapaian Sesi -->
               <div class="p-3 rounded-xl border flex items-center gap-3" style="background-color:${theme.accentLight}; border-color:${theme.accentBorder};">
                 ${buildSvgDonut(prog.pct, 100, theme.accent, "#ffffff", `${prog.pct}%`)}
                 <div>
                   <div class="text-[10px] font-bold uppercase tracking-wider" style="color:${theme.accentText};">Ketercapaian Sesi</div>
-                  <div class="text-xs font-extrabold text-slate-900 mt-0.5">${prog.done} dari ${prog.total} poin</div>
+                  <div class="text-xs font-extrabold text-slate-900 mt-0.5">${prog.doneDisplay} dari ${prog.total} poin</div>
                   <div class="text-[10px] text-slate-600 mt-0.5">Minggu ${meta.week}</div>
                 </div>
               </div>
 
-              <!-- Skor Set A -->
               <div class="p-3 rounded-xl border flex items-center gap-3" style="background-color:${catA.bg}; border-color:${catA.border};">
                 ${buildSvgDonut(wd.scoreA, 100, catA.hex, catA.track, wd.scoreA !== "" ? wd.scoreA : "—")}
                 <div>
-                  <div class="text-[10px] font-bold uppercase tracking-wider text-slate-600">Set A (30 Soal Les)</div>
+                  <div class="text-[10px] font-bold uppercase tracking-wider text-slate-600">Set A (${setADone}/30 Soal)</div>
                   <span class="inline-block mt-1 px-2 py-0.5 rounded-full text-[10px] font-extrabold border"
                     style="background-color:#ffffff; color:${catA.text}; border-color:${catA.border};">
                     ${catA.label}
@@ -1745,11 +2341,10 @@
                 </div>
               </div>
 
-              <!-- Skor Set B -->
               <div class="p-3 rounded-xl border flex items-center gap-3" style="background-color:${catB.bg}; border-color:${catB.border};">
                 ${buildSvgDonut(wd.scoreB, 100, catB.hex, catB.track, wd.scoreB !== "" ? wd.scoreB : "—")}
                 <div>
-                  <div class="text-[10px] font-bold uppercase tracking-wider text-slate-600">Set B (20 Soal PR)</div>
+                  <div class="text-[10px] font-bold uppercase tracking-wider text-slate-600">Set B (${setBDone}/20 PR)</div>
                   <span class="inline-block mt-1 px-2 py-0.5 rounded-full text-[10px] font-extrabold border"
                     style="background-color:#ffffff; color:${catB.text}; border-color:${catB.border};">
                     ${catB.label}
@@ -1763,7 +2358,7 @@
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <h4 class="text-xs sm:text-sm font-extrabold flex items-center gap-2" style="color:${theme.accentText};">
                   <span class="w-5 h-5 rounded-lg inline-flex items-center justify-center text-[11px] font-extrabold text-white" style="background-color:${theme.accent};">1</span>
-                  Materi & Ceklis Pokok Bahasan Minggu ${meta.week}
+                  Materi & Realisasi Sesi Minggu ${meta.week}
                 </h4>
                 <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold" style="background-color:${theme.badgeBg}; color:${theme.badgeText};">
                   ${escapeHtml(meta.element)}
@@ -1776,10 +2371,15 @@
                     ? statusChip("Penguatan Konsep", wd.konsep)
                     : `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold border" style="background-color:#fef3c7; color:#92400e; border-color:#fcd34d;">★ Drilling Murni</span>`
                   }
-                  ${statusChip("Set A (30 Soal)", wd.setA)}
-                  ${statusChip("PR Set B (20 Soal)", wd.setB)}
+                  ${statusChip(`Set A: ${setADone}/30 soal`, isSetADoneEff, isPartialA)}
+                  ${statusChip(`PR Set B: ${setBDone}/20 soal`, setBDone >= 20, setBDone > 0 && setBDone < 20)}
                   ${statusChip("Evaluasi & Refleksi", wd.forensics)}
                 </div>
+                ${isPartialA ? `
+                  <div class="p-2.5 rounded-lg border text-xs" style="background-color:${coMeta.bg}; border-color:${coMeta.border}; color:${coMeta.color};">
+                    <strong>Tindak Lanjut Sisa ${30 - setADone} Soal Set A:</strong> ${escapeHtml(coMeta.label)}${wd.carryoverNote ? ` — ${escapeHtml(wd.carryoverNote)}` : ""}.
+                  </div>
+                ` : ""}
                 <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2 border-t border-slate-100">
                   ${topicListHtml}
                 </ul>
@@ -1806,7 +2406,7 @@
             </div>
 
             ${includeSummary ? `
-              <!-- PROGRES KUMULATIF 4 ELEMEN KEMENDIKDASMEN (BERWARNA) -->
+              <!-- PROGRES KUMULATIF 4 ELEMEN KEMENDIKDASMEN -->
               <div class="space-y-2">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                   <h4 class="text-xs sm:text-sm font-extrabold flex items-center gap-2" style="color:${theme.accentText};">
@@ -1820,7 +2420,7 @@
                   </div>
                 </div>
                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-                  ${elementSummaryHtml}
+                  ${build4ElementsGridHtml(s)}
                 </div>
               </div>
             ` : ""}
@@ -1843,11 +2443,229 @@
       `;
     }
 
+    // Laporan Gabungan Multi Minggu (Halaman 1 Ringkasan Eksekutif + Opsional Halaman 2 dst Rincian Tiap Minggu)
+    function buildMultiWeekReportHtml(sid, weeksArr, includeSummary, includeDetailCards) {
+      const s = appState.students[sid];
+      const sorted = [...weeksArr].sort((a, b) => a - b);
+      if (sorted.length === 0) {
+        return `<div class="p-6 rounded-2xl bg-amber-50 border border-amber-200 text-xs font-semibold text-amber-900">Pilih minimal satu minggu untuk menampilkan pratinjau laporan gabungan.</div>`;
+      }
+
+      const theme = resolveReportTheme(sid);
+      const st = computeStudentStats(sid);
+      const periodLabel = formatWeekRangeLabel(sorted);
+      const gradId = `multiGrad_${sid}_${Math.floor(Math.random() * 100000)}`;
+
+      let sumPct = 0, totA = 0, totB = 0;
+      const scA = [], scB = [];
+      const errCountsPeriod = {};
+      const periodNotes = [];
+
+      const rowsHtml = sorted.map(wNum => {
+        const meta = RPP_WEEKS.find(w => w.week === wNum);
+        const wd = s.weeks[wNum];
+        const prog = getWeekChecklistCount(s, wNum);
+        sumPct += prog.pct;
+        totA += (wd.setADone || 0);
+        totB += (wd.setBDone || 0);
+        if (wd.scoreA !== "" && !isNaN(Number(wd.scoreA))) scA.push(Number(wd.scoreA));
+        if (wd.scoreB !== "" && !isNaN(Number(wd.scoreB))) scB.push(Number(wd.scoreB));
+        (wd.errors || []).forEach(e => { errCountsPeriod[e] = (errCountsPeriod[e] || 0) + 1; });
+        if (wd.notes && wd.notes.trim() !== "") periodNotes.push({ week: wNum, text: wd.notes.trim() });
+
+        const isPartial = wd.setADone > 0 && wd.setADone < 30;
+        const coMeta = CARRYOVER_OPTIONS[wd.carryoverStatus] || CARRYOVER_OPTIONS.none;
+        const statusCell = wd.setADone >= 30
+          ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold" style="background-color:#d1fae5; color:#065f46;">Tuntas</span>`
+          : (isPartial
+            ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold" style="background-color:${coMeta.bg}; color:${coMeta.color};">${escapeHtml(coMeta.short)}</span>`
+            : `<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold" style="background-color:#f1f5f9; color:#64748b;">Belum</span>`
+          );
+
+        return `
+          <tr class="border-t border-slate-200 text-[11px]">
+            <td class="py-2 px-2.5 font-extrabold" style="color:${theme.accentText};">M${wNum}</td>
+            <td class="py-2 px-2.5 text-slate-800 font-medium">${escapeHtml(meta.title)}</td>
+            <td class="py-2 px-2 text-center font-bold text-slate-700">${wd.setADone}/30</td>
+            <td class="py-2 px-2 text-center font-bold text-slate-700">${wd.setBDone}/20</td>
+            <td class="py-2 px-2 text-center font-extrabold text-slate-900">${wd.scoreA || "—"} / ${wd.scoreB || "—"}</td>
+            <td class="py-2 px-2 text-center">${statusCell}</td>
+          </tr>
+        `;
+      }).join("");
+
+      const avgPct = Math.round(sumPct / sorted.length);
+      const avgA = scA.length ? (scA.reduce((a, b) => a + b, 0) / scA.length).toFixed(1) : "";
+      const avgB = scB.length ? (scB.reduce((a, b) => a + b, 0) / scB.length).toFixed(1) : "";
+      const catAvgA = getTkaColorStyle(avgA);
+      const catAvgB = getTkaColorStyle(avgB);
+
+      const errKeys = Object.keys(errCountsPeriod);
+      const feedbackHtml = errKeys.length > 0
+        ? errKeys.map(k => `
+            <li class="flex items-start gap-2 text-xs text-amber-950">
+              <span class="font-bold text-amber-600">•</span>
+              <span>${escapeHtml(ERROR_PARENT_DESC[k] || k)} <strong>(${errCountsPeriod[k]}x temuan)</strong></span>
+            </li>
+          `).join("")
+        : `<li class="text-xs text-emerald-900 font-medium">✓ Performa pemahaman konsep dan ketelitian pengerjaan soal selama periode ini terjaga sangat baik.</li>`;
+
+      const executivePageHtml = `
+        <div class="report-color-preserve bg-white rounded-2xl overflow-hidden shadow-md border-2" style="border-color:${theme.accentBorder};">
+          <!-- KOP GABUNGAN BERWARNA SVG -->
+          <div class="relative overflow-hidden">
+            <svg viewBox="0 0 800 112" preserveAspectRatio="none" class="absolute inset-0 w-full h-full block">
+              <defs>
+                <linearGradient id="${gradId}" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="${theme.gradStart}" />
+                  <stop offset="55%" stop-color="${theme.gradMid}" />
+                  <stop offset="100%" stop-color="${theme.gradEnd}" />
+                </linearGradient>
+              </defs>
+              <rect width="800" height="112" fill="url(#${gradId})" />
+              <circle cx="745" cy="18" r="75" fill="#ffffff" fill-opacity="0.10" />
+              <circle cx="670" cy="108" r="52" fill="#ffffff" fill-opacity="0.08" />
+              <rect x="0" y="106" width="800" height="6" fill="#fbbf24" />
+            </svg>
+            <div class="relative z-10 px-6 py-4 text-white flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+              <div>
+                <span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-white/20 text-white border border-white/30">
+                  Laporan Gabungan Multi Minggu (Ringkasan Eksekutif)
+                </span>
+                <h3 class="text-lg sm:text-xl font-extrabold tracking-tight mt-1 text-white">
+                  Program Intensif TKA Matematika SMP
+                </h3>
+                <p class="text-[11px] text-white/90 font-medium">
+                  Periode Evaluasi: ${escapeHtml(periodLabel)} (${sorted.length} Pertemuan)
+                </p>
+              </div>
+              <div class="text-left sm:text-right flex sm:flex-col items-center sm:items-end gap-2 sm:gap-1">
+                <span class="inline-block px-3 py-1 rounded-xl text-xs font-extrabold shadow-sm" style="background-color:#fbbf24; color:#0f172a;">
+                  ${escapeHtml(periodLabel)}
+                </span>
+                <div class="text-[11px] text-white/95 font-medium">${escapeHtml(formatIndonesianDate())}</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-5 space-y-4">
+            <!-- IDENTITAS SISWA -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3 rounded-xl border-l-4 border"
+              style="background-color:${theme.accentLight}; border-color:${theme.accentBorder}; border-left-color:${theme.accent};">
+              <div class="text-xs space-y-0.5">
+                <div><span class="text-slate-500">Nama Siswa:</span> <strong class="text-sm font-extrabold" style="color:${theme.accentText};">${escapeHtml(s.name)}</strong></div>
+                <div><span class="text-slate-500">Orang Tua/Wali:</span> <strong class="text-slate-800">${escapeHtml(s.parentName || "Bapak/Ibu Orang Tua Siswa")}</strong></div>
+              </div>
+              <div class="text-xs space-y-0.5">
+                <div><span class="text-slate-500">Total Soal Periode Ini:</span> <strong class="text-slate-900">Set A ${totA}/${sorted.length * 30} • Set B ${totB}/${sorted.length * 20}</strong></div>
+                <div><span class="text-slate-500">Target Akhir:</span> <strong class="text-emerald-700">Skor ${escapeHtml(s.target)} (Istimewa)</strong></div>
+              </div>
+            </div>
+
+            <!-- 3 CINCIN RINGKASAN PERIODE -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div class="p-3 rounded-xl border flex items-center gap-3" style="background-color:${theme.accentLight}; border-color:${theme.accentBorder};">
+                ${buildSvgDonut(avgPct, 100, theme.accent, "#ffffff", `${avgPct}%`)}
+                <div>
+                  <div class="text-[10px] font-bold uppercase" style="color:${theme.accentText};">Rerata Ketercapaian</div>
+                  <div class="text-xs font-extrabold text-slate-900 mt-0.5">${sorted.length} Pertemuan</div>
+                </div>
+              </div>
+              <div class="p-3 rounded-xl border flex items-center gap-3" style="background-color:${catAvgA.bg}; border-color:${catAvgA.border};">
+                ${buildSvgDonut(avgA, 100, catAvgA.hex, catAvgA.track, avgA !== "" ? avgA : "—")}
+                <div>
+                  <div class="text-[10px] font-bold uppercase text-slate-600">Rerata Set A (Les)</div>
+                  <span class="inline-block mt-1 px-2 py-0.5 rounded-full text-[10px] font-extrabold border" style="background-color:#ffffff; color:${catAvgA.text}; border-color:${catAvgA.border};">${catAvgA.label}</span>
+                </div>
+              </div>
+              <div class="p-3 rounded-xl border flex items-center gap-3" style="background-color:${catAvgB.bg}; border-color:${catAvgB.border};">
+                ${buildSvgDonut(avgB, 100, catAvgB.hex, catAvgB.track, avgB !== "" ? avgB : "—")}
+                <div>
+                  <div class="text-[10px] font-bold uppercase text-slate-600">Rerata Set B (PR)</div>
+                  <span class="inline-block mt-1 px-2 py-0.5 rounded-full text-[10px] font-extrabold border" style="background-color:#ffffff; color:${catAvgB.text}; border-color:${catAvgB.border};">${catAvgB.label}</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- GRAFIK TREN SKOR KHUSUS SISWA TERSEBUT -->
+            <div class="p-3 rounded-xl border border-slate-200 bg-white space-y-1.5">
+              <div class="flex items-center justify-between text-[11px]">
+                <span class="font-extrabold" style="color:${theme.accentText};">Tren Skor ${escapeHtml(s.name)} (${escapeHtml(periodLabel)})</span>
+                <div class="flex items-center gap-3 font-bold">
+                  <span style="color:${theme.accent};">● Set A (Les)</span>
+                  <span style="color:#d97706;">● Set B (PR)</span>
+                </div>
+              </div>
+              ${buildSingleStudentTrendSvg(sid, sorted, theme)}
+            </div>
+
+            <!-- TABEL REKAP REALISASI & STATUS SISA PER MINGGU -->
+            <div class="rounded-xl border border-slate-200 overflow-hidden">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="text-[10px] font-bold uppercase text-white" style="background-color:${theme.gradMid};">
+                    <th class="py-2 px-2.5">Mgg</th>
+                    <th class="py-2 px-2.5">Topik RPP</th>
+                    <th class="py-2 px-2 text-center">Set A</th>
+                    <th class="py-2 px-2 text-center">Set B</th>
+                    <th class="py-2 px-2 text-center">Skor A/B</th>
+                    <th class="py-2 px-2 text-center">Status</th>
+                  </tr>
+                </thead>
+                <tbody class="bg-white">${rowsHtml}</tbody>
+              </table>
+            </div>
+
+            <!-- RANGKUMAN EVALUASI PERIODE -->
+            <div class="p-3 rounded-xl border space-y-2" style="background-color:${errKeys.length ? "#fffbeb" : "#ecfdf5"}; border-color:${errKeys.length ? "#fde68a" : "#a7f3d0"};">
+              <div class="text-xs font-extrabold" style="color:${theme.accentText};">Rangkuman Evaluasi & Catatan Tutor</div>
+              <ul class="space-y-1">${feedbackHtml}</ul>
+              ${periodNotes.length > 0 ? `
+                <div class="pt-1.5 border-t border-amber-200/70 space-y-1">
+                  ${periodNotes.map(n => `<div class="text-[11px] text-slate-800"><strong>M${n.week}:</strong> ${escapeHtml(n.text)}</div>`).join("")}
+                </div>
+              ` : ""}
+            </div>
+
+            ${includeSummary ? `
+              <div class="space-y-1.5">
+                <div class="flex items-center justify-between text-xs">
+                  <span class="font-extrabold" style="color:${theme.accentText};">Peta Penguasaan 4 Elemen Kemendikdasmen (Kumulatif)</span>
+                  <span class="text-[11px] font-bold text-slate-600">RPP ${st.rppPct}% • Kisi Kisi ${st.materiPct}%</span>
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                  ${build4ElementsGridHtml(s)}
+                </div>
+              </div>
+            ` : ""}
+
+            <div class="pt-2 border-t border-dashed flex items-center justify-between text-xs" style="border-color:${theme.accentBorder};">
+              <span class="text-[11px] text-slate-500">Dokumen ini khusus menyajikan progres individu <strong>${escapeHtml(s.name)}</strong>.</span>
+              <div class="text-right">
+                <div class="text-[10px] uppercase text-slate-500 font-semibold">Tutor Pembimbing,</div>
+                <div class="text-sm font-extrabold" style="color:${theme.accentText};">${escapeHtml(appState.tutorName || "Tutor Privat Matematika")}</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      const detailPagesHtml = includeDetailCards
+        ? sorted.map(wNum => buildFormalReportCardHtml(sid, wNum, false, "print-page-break mt-6")).join("")
+        : "";
+
+      return `${executivePageHtml}${detailPagesHtml}`;
+    }
+
     function renderLaporanView() {
       const container = document.getElementById("laporanContainer");
+      if (!container) return;
+      const mode = appState.ui.reportMode || "single";
       const sid = appState.ui.reportStudent || "s1";
       const weekNum = Number(appState.ui.reportWeek) || 1;
+      const multiWeeks = Array.isArray(appState.ui.reportMultiWeeks) ? appState.ui.reportMultiWeeks : [1, 2, 3, 4];
       const includeSummary = appState.ui.reportIncludeSummary !== false;
+      const includeDetailCards = appState.ui.reportIncludeDetailCards !== false;
       const reportTheme = appState.ui.reportTheme || "auto";
       const s = appState.students[sid];
       const wd = s.weeks[weekNum];
@@ -1873,17 +2691,40 @@
         </button>
       `).join("");
 
-      const waText = buildWaReportText(sid, weekNum, includeSummary);
-      const cardHtml = buildFormalReportCardHtml(sid, weekNum, includeSummary);
+      const multiWeekChipsHtml = RPP_WEEKS.map(w => {
+        const selected = multiWeeks.includes(w.week);
+        return `
+          <button type="button" onclick="toggleMultiReportWeek(${w.week})"
+            class="px-2.5 py-1.5 rounded-lg text-xs font-bold border transition ${
+              selected
+                ? (sid === "s1" ? "bg-indigo-600 text-white border-indigo-600 shadow-sm" : "bg-teal-600 text-white border-teal-600 shadow-sm")
+                : "bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100"
+            }">
+            M${w.week}
+          </button>
+        `;
+      }).join("");
+
+      const waText = mode === "single"
+        ? buildWaReportText(sid, weekNum, includeSummary)
+        : buildMultiWaReportText(sid, multiWeeks, includeSummary);
+
+      const previewHtml = mode === "single"
+        ? buildFormalReportCardHtml(sid, weekNum, includeSummary)
+        : buildMultiWeekReportHtml(sid, multiWeeks, includeSummary, includeDetailCards);
+
+      const pdfBtnLabel = mode === "single"
+        ? `Cetak / Simpan PDF Berwarna (${escapeHtml(s.name)} M${weekNum})`
+        : `Cetak / Simpan PDF Gabungan (${multiWeeks.length} Minggu)`;
 
       container.innerHTML = `
-        <!-- Panel Kontrol Pemilihan Siswa, Minggu, & Tema Warna -->
+        <!-- Panel Kontrol Laporan Orang Tua -->
         <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200 space-y-4">
           <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
             <div>
-              <h2 class="text-base font-bold text-slate-900">Generator Laporan Mingguan Orang Tua</h2>
+              <h2 class="text-base font-bold text-slate-900">Generator Laporan Orang Tua (Tunggal & Gabungan PDF)</h2>
               <p class="text-xs text-slate-500 mt-0.5">
-                Pilih satu siswa, minggu pertemuan, dan tema warna PDF. Data kedua siswa terisolasi otomatis demi menjaga privasi orang tua masing masing.
+                Cetak laporan 1 minggu atau gabungkan beberapa minggu sekaligus dalam satu dokumen PDF penuh warna. Privasi kedua siswa terisolasi otomatis.
               </p>
             </div>
             <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold ${sid === "s1" ? "bg-indigo-50 text-indigo-700 border border-indigo-200" : "bg-teal-50 text-teal-700 border border-teal-200"}">
@@ -1892,7 +2733,19 @@
             </span>
           </div>
 
-          <div class="grid grid-cols-1 md:grid-cols-12 gap-3 pt-1">
+          <!-- Pemilih Mode Laporan (1 Minggu vs Gabungan Multi Minggu) -->
+          <div class="flex flex-wrap items-center gap-2 p-1.5 rounded-xl bg-slate-100 border border-slate-200 w-fit">
+            <button type="button" onclick="setReportMode('single')"
+              class="px-3.5 py-2 rounded-lg text-xs font-bold transition ${mode === "single" ? "bg-navy-800 text-white shadow-sm" : "text-slate-600 hover:text-slate-900"}">
+              Mode 1 Minggu
+            </button>
+            <button type="button" onclick="setReportMode('multi')"
+              class="px-3.5 py-2 rounded-lg text-xs font-bold transition ${mode === "multi" ? "bg-navy-800 text-white shadow-sm" : "text-slate-600 hover:text-slate-900"}">
+              Mode Gabungan Beberapa Minggu (Multi Halaman PDF)
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
             <!-- Pilih Siswa -->
             <div class="md:col-span-4">
               <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">Pilih Siswa</label>
@@ -1908,13 +2761,26 @@
               </div>
             </div>
 
-            <!-- Pilih Minggu -->
-            <div class="md:col-span-5">
-              <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">Pilih Minggu Pertemuan</label>
-              <select onchange="setReportWeek(this.value)" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
-                ${weekOptionsHtml}
-              </select>
-            </div>
+            ${mode === "single" ? `
+              <!-- Pilih 1 Minggu -->
+              <div class="md:col-span-5">
+                <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">Pilih Minggu Pertemuan</label>
+                <select onchange="setReportWeek(this.value)" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                  ${weekOptionsHtml}
+                </select>
+              </div>
+            ` : `
+              <!-- Preset Cepat Multi Minggu -->
+              <div class="md:col-span-5">
+                <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">Preset Cepat Periode</label>
+                <div class="flex flex-wrap gap-1.5">
+                  <button type="button" onclick="applyMultiPreset('m1_4')" class="px-2.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700">M1 hingga M4</button>
+                  <button type="button" onclick="applyMultiPreset('phase1')" class="px-2.5 py-2 rounded-xl text-xs font-semibold bg-blue-50 hover:bg-blue-100 text-blue-800">Fase 1 (M1-M7)</button>
+                  <button type="button" onclick="applyMultiPreset('phase2')" class="px-2.5 py-2 rounded-xl text-xs font-semibold bg-amber-50 hover:bg-amber-100 text-amber-800">Fase 2 (M8-M15)</button>
+                  <button type="button" onclick="applyMultiPreset('filled')" class="px-2.5 py-2 rounded-xl text-xs font-semibold bg-emerald-50 hover:bg-emerald-100 text-emerald-800">Semua Minggu Terisi</button>
+                </div>
+              </div>
+            `}
 
             <!-- Opsi Progres Kumulatif -->
             <div class="md:col-span-3 flex items-end">
@@ -1926,51 +2792,67 @@
             </div>
           </div>
 
+          ${mode === "multi" ? `
+            <!-- Pemilih Bebas Minggu M1-M15 + Opsi Lampiran Rincian -->
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-slate-600">Pilih Kombinasi Minggu (${multiWeeks.length} dipilih):</span>
+                <label class="flex items-center gap-2 cursor-pointer">
+                  <input type="checkbox" class="custom-check ${sid === "s1" ? "check-s1" : "check-s2"}" style="width:1rem;height:1rem;" ${includeDetailCards ? "checked" : ""}
+                    onchange="toggleReportDetailCards(this.checked)" />
+                  <span class="text-xs font-semibold text-slate-700">Lampirkan kartu rincian tiap minggu (Halaman 2 dst.)</span>
+                </label>
+              </div>
+              <div class="flex flex-wrap gap-1.5">
+                ${multiWeekChipsHtml}
+              </div>
+            </div>
+          ` : ""}
+
           <!-- Pilihan Tema Warna Cetak PDF -->
           <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-100">
             <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mr-1">Tema Warna PDF:</span>
             ${themeBtnsHtml}
           </div>
 
-          <!-- Edit Cepat Catatan Khusus Tutor Untuk Laporan Ini -->
-          <div class="pt-2 border-t border-slate-100">
-            <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">
-              Catatan Khusus Tutor untuk ${escapeHtml(s.name)} (Minggu ${weekNum}) — Sinkron dengan Tracker RPP
-            </label>
-            <textarea rows="2" onchange="updateReportTutorNote('${sid}', ${weekNum}, this.value)"
-              placeholder="Contoh: Pekan ini ${escapeHtml(s.name)} sangat antusias pada soal faktorisasi prima, mohon diingatkan mengerjakan PR Set B sebelum hari Jumat."
-              class="w-full text-xs rounded-xl border border-slate-200 bg-slate-50/70 p-2.5 text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:bg-white">${escapeHtml(wd.notes)}</textarea>
-          </div>
+          ${mode === "single" ? `
+            <div class="pt-2 border-t border-slate-100">
+              <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">
+                Catatan Khusus Tutor untuk ${escapeHtml(s.name)} (Minggu ${weekNum}) — Sinkron dengan Tracker RPP
+              </label>
+              <textarea rows="2" onchange="updateReportTutorNote('${sid}', ${weekNum}, this.value)"
+                placeholder="Contoh: Pekan ini ${escapeHtml(s.name)} menuntaskan 18/30 soal Set A dengan sangat mantap, sisa Blok L3 akan dilanjutkan di awal pekan depan."
+                class="w-full text-xs rounded-xl border border-slate-200 bg-slate-50/70 p-2.5 text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:bg-white">${escapeHtml(wd.notes)}</textarea>
+            </div>
+          ` : ""}
         </div>
 
-        <!-- Dua Panel Output Berdampingan: Kartu Formal PDF Berwarna & Pesan WhatsApp -->
+        <!-- Dua Panel Output Berdampingan: Pratinjau PDF Berwarna & Pesan WhatsApp -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-          <!-- KIRI: PRATINJAU KARTU LAPORAN FORMAL (PDF / CETAK PENUH WARNA) -->
           <div class="lg:col-span-7 space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <h3 class="text-sm font-bold text-slate-800">Pratinjau Kartu Laporan PDF Berwarna (1 Halaman A4)</h3>
+              <h3 class="text-sm font-bold text-slate-800">
+                ${mode === "single" ? "Pratinjau Kartu Laporan PDF Berwarna (1 Halaman A4)" : `Pratinjau PDF Gabungan (${includeDetailCards ? 1 + multiWeeks.length : 1} Halaman A4)`}
+              </h3>
               <button type="button" onclick="printParentReport()"
                 class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-700 hover:to-blue-700 text-white shadow-sm transition">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
-                Cetak / Simpan PDF Berwarna (${escapeHtml(s.name)})
+                ${pdfBtnLabel}
               </button>
             </div>
             <div class="px-3.5 py-2.5 rounded-xl bg-blue-50 border border-blue-200 text-[11px] text-blue-900 flex items-start gap-2">
               <svg class="w-4 h-4 text-blue-600 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
               <span>
-                <strong>Tip Simpan PDF Penuh Warna:</strong> Header gradien, cincin skor, dan grafik batang telah dirancang berbasis SVG agar selalu berwarna. Untuk hasil warna latar kotak paling maksimal, pastikan opsi <strong>"Grafis latar / Background graphics"</strong> tercentang pada menu <em>Pengaturan lainnya (More settings)</em> di jendela cetak.
+                <strong>Tip Simpan PDF Penuh Warna:</strong> Pastikan opsi <strong>"Grafis latar / Background graphics"</strong> tercentang pada <em>More settings</em> saat menyimpan ke PDF agar warna latar kotak ikut tercetak maksimal.
               </span>
             </div>
-            ${cardHtml}
+            ${previewHtml}
           </div>
 
-          <!-- KANAN: PESAN WHATSAPP SIAP KIRIM -->
           <div class="lg:col-span-5 bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm space-y-3">
-            <div class="flex items-center justify-between gap-2">
-              <div>
-                <h3 class="text-sm font-bold text-slate-900">Pesan WhatsApp Siap Kirim</h3>
-                <p class="text-[11px] text-slate-500">Anda masih bisa menyunting kalimat sebelum menyalin atau mengirim.</p>
-              </div>
+            <div>
+              <h3 class="text-sm font-bold text-slate-900">Pesan WhatsApp Siap Kirim</h3>
+              <p class="text-[11px] text-slate-500">Anda masih bisa menyunting kalimat sebelum menyalin atau mengirim.</p>
             </div>
 
             <textarea id="waReportTextarea" rows="18"
@@ -1991,7 +2873,7 @@
             <p class="text-[11px] text-slate-500">
               ${s.parentWa
                 ? `Nomor WhatsApp tujuan tersimpan: <strong class="text-slate-700">${escapeHtml(s.parentWa)}</strong>.`
-                : `Tip: Isi nomor WhatsApp & sapaan orang tua melalui tombol <strong>Atur Profil 2 Siswa</strong> di kanan atas agar kirim langsung lebih cepat.`
+                : `Tip: Isi nomor WhatsApp & sapaan orang tua melalui tombol <strong>Atur Profil 2 Siswa</strong> di kanan atas.`
               }
             </p>
           </div>
@@ -2009,12 +2891,19 @@
     }
 
     function openWeeklyReport(sid, weekNum) {
+      appState.ui.reportMode = "single";
       appState.ui.reportStudent = sid;
       appState.ui.reportWeek = Number(weekNum);
       appState.ui.activeTab = "laporan";
       saveState();
       renderAll();
       window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function setReportMode(mode) {
+      appState.ui.reportMode = mode;
+      saveState();
+      renderLaporanView();
     }
 
     function setReportStudent(sid) {
@@ -2029,6 +2918,46 @@
       renderLaporanView();
     }
 
+    function toggleMultiReportWeek(weekNum) {
+      const list = Array.isArray(appState.ui.reportMultiWeeks) ? [...appState.ui.reportMultiWeeks] : [];
+      const idx = list.indexOf(weekNum);
+      if (idx >= 0) {
+        if (list.length > 1) list.splice(idx, 1);
+        else { showToast("Minimal 1 minggu harus dipilih.", "error"); return; }
+      } else {
+        list.push(weekNum);
+      }
+      list.sort((a, b) => a - b);
+      appState.ui.reportMultiWeeks = list;
+      saveState();
+      renderLaporanView();
+    }
+
+    function applyMultiPreset(preset) {
+      const sid = appState.ui.reportStudent || "s1";
+      const s = appState.students[sid];
+      let chosen = [];
+      if (preset === "m1_4") chosen = [1, 2, 3, 4];
+      else if (preset === "phase1") chosen = [1, 2, 3, 4, 5, 6, 7];
+      else if (preset === "phase2") chosen = [8, 9, 10, 11, 12, 13, 14, 15];
+      else if (preset === "filled") {
+        RPP_WEEKS.forEach(w => {
+          const wd = s.weeks[w.week];
+          const prog = getWeekChecklistCount(s, w.week);
+          if (prog.done > 0 || wd.scoreA !== "" || wd.scoreB !== "" || (wd.notes && wd.notes.trim() !== "")) {
+            chosen.push(w.week);
+          }
+        });
+        if (chosen.length === 0) {
+          chosen = [1];
+          showToast("Belum ada minggu yang terisi, menampilkan Minggu 1.");
+        }
+      }
+      appState.ui.reportMultiWeeks = chosen;
+      saveState();
+      renderLaporanView();
+    }
+
     function setReportTheme(themeKey) {
       appState.ui.reportTheme = themeKey;
       saveState();
@@ -2037,6 +2966,12 @@
 
     function toggleReportIncludeSummary(checked) {
       appState.ui.reportIncludeSummary = checked;
+      saveState();
+      renderLaporanView();
+    }
+
+    function toggleReportDetailCards(checked) {
+      appState.ui.reportIncludeDetailCards = checked;
       saveState();
       renderLaporanView();
     }
@@ -2055,11 +2990,8 @@
         textarea.select();
         const ok = document.execCommand("copy");
         window.getSelection().removeAllRanges();
-        if (ok) {
-          showToast("Teks laporan WhatsApp berhasil disalin.");
-        } else {
-          showToast("Silakan tekan Ctrl+C pada kotak teks untuk menyalin.", "error");
-        }
+        if (ok) showToast("Teks laporan WhatsApp berhasil disalin.");
+        else showToast("Silakan tekan Ctrl+C pada kotak teks untuk menyalin.", "error");
       } catch (e) {
         showToast("Gagal menyalin otomatis. Silakan salin manual dari kotak teks.", "error");
       }
@@ -2076,17 +3008,28 @@
     }
 
     function printParentReport() {
+      const mode = appState.ui.reportMode || "single";
       const sid = appState.ui.reportStudent || "s1";
       const weekNum = Number(appState.ui.reportWeek) || 1;
+      const multiWeeks = Array.isArray(appState.ui.reportMultiWeeks) ? appState.ui.reportMultiWeeks : [1, 2, 3, 4];
       const includeSummary = appState.ui.reportIncludeSummary !== false;
+      const includeDetailCards = appState.ui.reportIncludeDetailCards !== false;
       const printArea = document.getElementById("parentReportPrintArea");
       if (!printArea) return;
 
       const s = appState.students[sid];
       const prevTitle = document.title;
-      document.title = `Laporan_TKA_Minggu${weekNum}_${s.name.replace(/\s+/g, "_")}`;
+      const safeName = s.name.replace(/\s+/g, "_");
 
-      printArea.innerHTML = buildFormalReportCardHtml(sid, weekNum, includeSummary);
+      if (mode === "single") {
+        document.title = `Laporan_TKA_Minggu${weekNum}_${safeName}`;
+        printArea.innerHTML = buildFormalReportCardHtml(sid, weekNum, includeSummary);
+      } else {
+        const sorted = [...multiWeeks].sort((a, b) => a - b);
+        document.title = `Laporan_Gabungan_TKA_M${sorted[0]}-${sorted[sorted.length - 1]}_${safeName}`;
+        printArea.innerHTML = buildMultiWeekReportHtml(sid, sorted, includeSummary, includeDetailCards);
+      }
+
       document.body.classList.add("printing-parent-report");
 
       const cleanup = () => {
@@ -2097,12 +3040,11 @@
       window.addEventListener("afterprint", cleanup);
 
       window.print();
-      // Fallback jika browser tidak memicu afterprint
       setTimeout(cleanup, 1500);
     }
 
     // =========================================================================
-    // 9B. HANDLER FILTER & CEKLIS TRACKER
+    // 9B. HANDLER FILTER, REALISASI SOAL, & CEKLIS TRACKER
     // =========================================================================
     function setPhaseFilter(val) {
       appState.ui.phaseFilter = val;
@@ -2117,7 +3059,42 @@
     }
 
     function toggleWeekCheck(sid, weekNum, field, checked) {
-      appState.students[sid].weeks[weekNum][field] = checked;
+      const wd = appState.students[sid].weeks[weekNum];
+      if (field === "setA") {
+        wd.setADone = checked ? 30 : 0;
+        wd.setA = checked;
+        if (checked) wd.carryoverStatus = "none";
+      } else if (field === "setB") {
+        wd.setBDone = checked ? 20 : 0;
+        wd.setB = checked;
+      } else {
+        wd[field] = checked;
+      }
+      saveState();
+      renderSummaryBar();
+      renderRppView();
+    }
+
+    function updateQuestionCount(sid, weekNum, field, rawVal) {
+      const wd = appState.students[sid].weeks[weekNum];
+      const maxVal = field === "setADone" ? 30 : 20;
+      const num = Math.max(0, Math.min(maxVal, parseInt(rawVal, 10) || 0));
+      wd[field] = num;
+      if (field === "setADone") {
+        wd.setA = num >= 30 || (num > 0 && wd.carryoverStatus === "dicukupkan");
+        if (num === 0 || num === 30) wd.carryoverStatus = "none";
+      } else if (field === "setBDone") {
+        wd.setB = num >= 20;
+      }
+      saveState();
+      renderSummaryBar();
+      renderRppView();
+    }
+
+    function updateCarryover(sid, weekNum, field, val) {
+      const wd = appState.students[sid].weeks[weekNum];
+      wd[field] = val;
+      wd.setA = wd.setADone >= 30 || (wd.setADone > 0 && wd.carryoverStatus === "dicukupkan");
       saveState();
       renderSummaryBar();
       renderRppView();
@@ -2134,11 +3111,14 @@
       const s = appState.students[sid];
       const meta = RPP_WEEKS.find(w => w.week === weekNum);
       const res = getWeekChecklistCount(s, weekNum);
-      const targetVal = res.done !== res.total; // Jika belum semua, centang semua; jika sudah semua, kosongkan
+      const targetVal = !res.isComplete;
 
       const wd = s.weeks[weekNum];
       if (meta.phase === 1) wd.konsep = targetVal;
+      wd.setADone = targetVal ? 30 : 0;
       wd.setA = targetVal;
+      wd.carryoverStatus = "none";
+      wd.setBDone = targetVal ? 20 : 0;
       wd.setB = targetVal;
       wd.forensics = targetVal;
       wd.topics = wd.topics.map(() => targetVal);
@@ -2149,7 +3129,7 @@
     }
 
     function updateWeekScore(sid, weekNum, field, val) {
-      let cleaned = val.trim();
+      let cleaned = String(val).trim();
       if (cleaned !== "") {
         let num = Number(cleaned);
         if (isNaN(num)) cleaned = "";
@@ -2292,7 +3272,7 @@
           if (!parsed.students || !parsed.students.s1 || !parsed.students.s2) {
             throw new Error("Struktur berkas tidak valid");
           }
-          appState = parsed;
+          appState = normalizeLoadedState(parsed);
           saveState();
           renderAll();
           showToast("Data cadangan berhasil dipulihkan.");
@@ -2310,6 +3290,7 @@
       const box = document.getElementById("toastBox");
       const inner = document.getElementById("toastInner");
       const msgEl = document.getElementById("toastMsg");
+      if (!box || !inner || !msgEl) return;
       msgEl.textContent = msg;
       inner.className = `px-4 py-3 rounded-xl shadow-lg text-sm font-semibold text-white flex items-center gap-2 ${
         type === "error" ? "bg-rose-600" : "bg-navy-800"
@@ -2322,7 +3303,7 @@
     }
 
     // =========================================================================
-    // 11. RENDER UTAMA
+    // 11. RENDER UTAMA & INISIALISASI AMAN
     // =========================================================================
     function renderAll() {
       renderSummaryBar();
@@ -2338,6 +3319,7 @@
       tabs.forEach(t => {
         const btn = document.getElementById(t.btn);
         const view = document.getElementById(t.view);
+        if (!btn || !view) return;
         if (t.id === tab) {
           btn.className = "flex-1 min-w-[150px] flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition bg-navy-800 text-white shadow-sm";
           view.classList.remove("hidden");
@@ -2353,8 +3335,11 @@
       else if (tab === "laporan") renderLaporanView();
     }
 
-    // Inisialisasi saat halaman siap
-    document.addEventListener("DOMContentLoaded", renderAll);
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", renderAll);
+    } else {
+      renderAll();
+    }
   </script>
 </body>
 </html>
