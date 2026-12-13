@@ -92,7 +92,25 @@
       outline: 2px solid rgba(79, 70, 229, 0.25);
       outline-offset: 2px;
     }
+    /* Pastikan warna latar & gradien tetap tercetak tajam saat Save as PDF */
+    #parentReportPrintArea,
+    #parentReportPrintArea *,
+    .report-color-preserve,
+    .report-color-preserve * {
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+      color-adjust: exact !important;
+    }
     @media print {
+      @page {
+        size: A4 portrait;
+        margin: 8mm;
+      }
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        color-adjust: exact !important;
+      }
       .no-print {
         display: none !important;
       }
@@ -102,7 +120,7 @@
       .print-break-avoid {
         break-inside: avoid;
       }
-      /* Isolasi cetak khusus Kartu Laporan Orang Tua (1 siswa saja) */
+      /* Isolasi cetak khusus Kartu Laporan Orang Tua (1 siswa saja, penuh warna) */
       body.printing-parent-report header,
       body.printing-parent-report #summarySection,
       body.printing-parent-report nav,
@@ -113,6 +131,9 @@
       }
       body.printing-parent-report #parentReportPrintArea {
         display: block !important;
+        padding: 0 !important;
+        margin: 0 auto !important;
+        max-width: 100% !important;
       }
     }
   </style>
@@ -297,7 +318,7 @@
   </footer>
 
   <!-- ==================== AREA CETAK KHUSUS LAPORAN ORANG TUA (1 SISWA) ==================== -->
-  <div id="parentReportPrintArea" class="hidden max-w-3xl mx-auto p-6 bg-white text-slate-900">
+  <div id="parentReportPrintArea" class="hidden max-w-4xl mx-auto p-2 bg-white text-slate-900">
     <!-- Diisi otomatis sesaat sebelum mencetak laporan orang tua -->
   </div>
 
@@ -767,7 +788,8 @@
           expandedNotes: {},
           reportStudent: "s1",
           reportWeek: 1,
-          reportIncludeSummary: true
+          reportIncludeSummary: true,
+          reportTheme: "auto"
         }
       };
     }
@@ -792,6 +814,7 @@
         if (!parsed.ui.reportStudent) parsed.ui.reportStudent = "s1";
         if (!parsed.ui.reportWeek) parsed.ui.reportWeek = 1;
         if (typeof parsed.ui.reportIncludeSummary !== "boolean") parsed.ui.reportIncludeSummary = true;
+        if (!parsed.ui.reportTheme) parsed.ui.reportTheme = "auto";
         return parsed;
       } catch (e) {
         console.error("Gagal memuat data tracker:", e);
@@ -1081,6 +1104,40 @@
             </div>
           </div>
 
+          <!-- Ceklis Alur Sesi Privat -->
+          <div class="space-y-1.5">
+            ${phase1KonsepItem}
+            <label class="flex items-center gap-2.5 p-2 rounded-xl bg-white border border-slate-200/90 hover:border-slate-300 cursor-pointer transition">
+              <input type="checkbox" class="custom-check ${theme.checkClass}" ${wd.setA ? "checked" : ""}
+                onchange="toggleWeekCheck('${sid}', ${weekMeta.week}, 'setA', this.checked)" />
+              <span class="text-xs font-medium ${wd.setA ? "line-through text-slate-400" : "text-slate-700"}">
+                Set A: 30 Soal Sesi Les
+              </span>
+            </label>
+            <label class="flex items-center gap-2.5 p-2 rounded-xl bg-white border border-slate-200/90 hover:border-slate-300 cursor-pointer transition">
+              <input type="checkbox" class="custom-check ${theme.checkClass}" ${wd.setB ? "checked" : ""}
+                onchange="toggleWeekCheck('${sid}', ${weekMeta.week}, 'setB', this.checked)" />
+              <span class="text-xs font-medium ${wd.setB ? "line-through text-slate-400" : "text-slate-700"}">
+                Set B: 20 Soal PR Website
+              </span>
+            </label>
+            <label class="flex items-center gap-2.5 p-2 rounded-xl bg-white border border-slate-200/90 hover:border-slate-300 cursor-pointer transition">
+              <input type="checkbox" class="custom-check ${theme.checkClass}" ${wd.forensics ? "checked" : ""}
+                onchange="toggleWeekCheck('${sid}', ${weekMeta.week}, 'forensics', this.checked)" />
+              <span class="text-xs font-medium ${wd.forensics ? "line-through text-slate-400" : "text-slate-700"}">
+                Audit Error Forensics & Refleksi
+              </span>
+            </label>
+          </div>
+
+          <!-- Ceklis Pokok Bahasan Rinci -->
+          <div class="bg-white/90 rounded-xl p-2.5 border border-slate-200/80">
+            <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">Ceklis Pokok Bahasan</div>
+            <div class="divide-y divide-slate-100">
+              ${topicItemsHtml}
+            </div>
+          </div>
+
           <!-- Input Skor Set A & Set B -->
           <div class="grid grid-cols-2 gap-2">
             <div class="bg-white rounded-xl p-2 border border-slate-200/90">
@@ -1232,6 +1289,85 @@
     }
 
     // =========================================================================
+    // 7. RENDER TAB 2: MATRIKS CEKLIS MATERI KISI KISI KEMENDIKDASMEN
+    // =========================================================================
+    function renderMateriView() {
+      const container = document.getElementById("materiContainer");
+      const filterEl = document.getElementById("elementFilterSelect");
+      const selectedEl = filterEl ? filterEl.value : "all";
+      const s1 = appState.students.s1;
+      const s2 = appState.students.s2;
+
+      const elements = ["Bilangan", "Aljabar", "Geometri & Pengukuran", "Data & Peluang"]
+        .filter(e => selectedEl === "all" || e === selectedEl);
+
+      container.innerHTML = elements.map(elName => {
+        const items = KISI_MATERI.filter(m => m.element === elName);
+        const rowsHtml = items.map(m => {
+          const m1 = s1.materi[m.id] || { konsep: false, drilling: false };
+          const m2 = s2.materi[m.id] || { konsep: false, drilling: false };
+          return `
+            <tr class="border-t border-slate-100 hover:bg-slate-50/80 transition">
+              <td class="py-3 px-4">
+                <div class="flex items-center gap-2 mb-0.5">
+                  <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-navy-50 text-navy-700">${escapeHtml(m.weekRef)}</span>
+                  <span class="text-[11px] font-semibold text-slate-500">${escapeHtml(m.subElement)}</span>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-800 font-medium leading-snug">${escapeHtml(m.text)}</p>
+              </td>
+              <td class="py-3 px-3 text-center bg-indigo-50/30">
+                <input type="checkbox" class="custom-check check-s1" ${m1.konsep ? "checked" : ""}
+                  onchange="toggleMateriCheck('s1', '${m.id}', 'konsep', this.checked)" />
+              </td>
+              <td class="py-3 px-3 text-center bg-indigo-50/30">
+                <input type="checkbox" class="custom-check check-s1" ${m1.drilling ? "checked" : ""}
+                  onchange="toggleMateriCheck('s1', '${m.id}', 'drilling', this.checked)" />
+              </td>
+              <td class="py-3 px-3 text-center bg-teal-50/30">
+                <input type="checkbox" class="custom-check check-s2" ${m2.konsep ? "checked" : ""}
+                  onchange="toggleMateriCheck('s2', '${m.id}', 'konsep', this.checked)" />
+              </td>
+              <td class="py-3 px-3 text-center bg-teal-50/30">
+                <input type="checkbox" class="custom-check check-s2" ${m2.drilling ? "checked" : ""}
+                  onchange="toggleMateriCheck('s2', '${m.id}', 'drilling', this.checked)" />
+              </td>
+            </tr>
+          `;
+        }).join("");
+
+        return `
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+            <div class="px-5 py-3.5 bg-navy-800 text-white flex items-center justify-between">
+              <h3 class="text-sm sm:text-base font-bold">${escapeHtml(elName)}</h3>
+              <span class="text-xs text-slate-300 font-medium">${items.length} Indikator Resmi</span>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse min-w-[620px]">
+                <thead>
+                  <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                    <th class="py-2.5 px-4">Indikator Cakupan Kisi Kisi</th>
+                    <th class="py-2.5 px-3 text-center bg-indigo-50/70 text-indigo-800" colspan="2">${escapeHtml(s1.name)}</th>
+                    <th class="py-2.5 px-3 text-center bg-teal-50/70 text-teal-800" colspan="2">${escapeHtml(s2.name)}</th>
+                  </tr>
+                  <tr class="bg-slate-50/60 border-b border-slate-200 text-[10px] font-bold uppercase text-slate-500">
+                    <th class="py-1.5 px-4"></th>
+                    <th class="py-1.5 px-3 text-center bg-indigo-50/40 text-indigo-700">Konsep</th>
+                    <th class="py-1.5 px-3 text-center bg-indigo-50/40 text-indigo-700">Drilling</th>
+                    <th class="py-1.5 px-3 text-center bg-teal-50/40 text-teal-700">Konsep</th>
+                    <th class="py-1.5 px-3 text-center bg-teal-50/40 text-teal-700">Drilling</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${rowsHtml}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // =========================================================================
     // 8B. RENDER TAB 4: GENERATOR LAPORAN MINGGUAN ORANG TUA (TERISOLASI PER SISWA)
     // =========================================================================
     function formatIndonesianDate() {
@@ -1344,6 +1480,103 @@
       return lines.join("\n");
     }
 
+    // Palet tema warna cerah & elegan untuk Kartu Laporan PDF (berbasis SVG + CSS Exact Color)
+    const REPORT_THEMES = {
+      royal: {
+        name: "Biru Royal",
+        gradStart: "#1e3a8a",
+        gradMid: "#3730a3",
+        gradEnd: "#2563eb",
+        accent: "#4f46e5",
+        accentLight: "#eef2ff",
+        accentBorder: "#a5b4fc",
+        accentText: "#3730a3",
+        secondary: "#0ea5e9",
+        badgeBg: "#dbeafe",
+        badgeText: "#1e40af",
+        swatch: "from-indigo-700 to-blue-500"
+      },
+      emerald: {
+        name: "Zamrud Toska",
+        gradStart: "#115e59",
+        gradMid: "#0f766e",
+        gradEnd: "#059669",
+        accent: "#0d9488",
+        accentLight: "#f0fdfa",
+        accentBorder: "#99f6e4",
+        accentText: "#115e59",
+        secondary: "#10b981",
+        badgeBg: "#ccfbf1",
+        badgeText: "#115e59",
+        swatch: "from-teal-700 to-emerald-500"
+      },
+      sunset: {
+        name: "Ungu & Koral",
+        gradStart: "#581c87",
+        gradMid: "#7e22ce",
+        gradEnd: "#db2777",
+        accent: "#9333ea",
+        accentLight: "#faf5ff",
+        accentBorder: "#d8b4fe",
+        accentText: "#6b21a8",
+        secondary: "#ec4899",
+        badgeBg: "#fce7f3",
+        badgeText: "#9d174d",
+        swatch: "from-purple-700 to-pink-500"
+      }
+    };
+
+    function resolveReportTheme(sid) {
+      const choice = appState.ui.reportTheme || "auto";
+      if (choice === "auto") {
+        return sid === "s1" ? REPORT_THEMES.royal : REPORT_THEMES.emerald;
+      }
+      return REPORT_THEMES[choice] || REPORT_THEMES.royal;
+    }
+
+    // Helper SVG Cincin Progres/Skor (selalu tercetak berwarna di semua browser & PDF)
+    function buildSvgDonut(value, maxVal, colorHex, trackHex, displayText) {
+      const hasVal = value !== "" && value !== null && !isNaN(Number(value));
+      const pct = hasVal ? Math.max(0, Math.min(100, (Number(value) / maxVal) * 100)) : 0;
+      const r = 24;
+      const circ = 2 * Math.PI * r;
+      const dashOffset = circ - (pct / 100) * circ;
+      return `
+        <svg width="62" height="62" viewBox="0 0 62 62" class="flex-shrink-0">
+          <circle cx="31" cy="31" r="${r}" fill="none" stroke="${trackHex}" stroke-width="6.5" />
+          <circle cx="31" cy="31" r="${r}" fill="none" stroke="${hasVal ? colorHex : "#cbd5e1"}" stroke-width="6.5"
+            stroke-linecap="round"
+            stroke-dasharray="${circ.toFixed(2)}"
+            stroke-dashoffset="${dashOffset.toFixed(2)}"
+            transform="rotate(-90 31 31)" />
+          <text x="31" y="35" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="800" fill="${hasVal ? "#0f172a" : "#94a3b8"}">${escapeHtml(displayText)}</text>
+        </svg>
+      `;
+    }
+
+    // Helper SVG Progress Bar (tetap tercetak penuh warna meskipun Background Graphics dimatikan)
+    function buildSvgProgressBar(pct, fillHex, trackHex = "#e2e8f0") {
+      const clamped = Math.max(0, Math.min(100, Number(pct) || 0));
+      return `
+        <svg viewBox="0 0 200 10" preserveAspectRatio="none" class="w-full h-2.5 block">
+          <rect x="0" y="0" width="200" height="10" rx="5" fill="${trackHex}" />
+          ${clamped > 0 ? `<rect x="0" y="0" width="${(clamped * 2).toFixed(1)}" height="10" rx="5" fill="${fillHex}" />` : ""}
+        </svg>
+      `;
+    }
+
+    // Warna kategori TKA yang tegas untuk cetak PDF
+    function getTkaColorStyle(score) {
+      if (score === "" || score === null || isNaN(Number(score))) {
+        return { label: "Belum ada skor", hex: "#94a3b8", track: "#e2e8f0", bg: "#f8fafc", border: "#cbd5e1", text: "#475569" };
+      }
+      const n = Number(score);
+      if (n >= 95) return { label: "Istimewa", hex: "#059669", track: "#d1fae5", bg: "#ecfdf5", border: "#6ee7b7", text: "#047857" };
+      if (n >= 56.67) return { label: "Baik", hex: "#2563eb", track: "#dbeafe", bg: "#eff6ff", border: "#93c5fd", text: "#1d4ed8" };
+      if (n >= 33.33) return { label: "Memadai", hex: "#d97706", track: "#fef3c7", bg: "#fffbeb", border: "#fcd34d", text: "#b45309" };
+      return { label: "Kurang", hex: "#e11d48", track: "#ffe4e6", bg: "#fff1f2", border: "#fda4af", text: "#be123c" };
+    }
+
     function buildFormalReportCardHtml(sid, weekNum, includeSummary) {
       const s = appState.students[sid];
       const meta = RPP_WEEKS.find(w => w.week === Number(weekNum)) || RPP_WEEKS[0];
@@ -1351,15 +1584,21 @@
       const wd = s.weeks[meta.week];
       const prog = getWeekChecklistCount(s, meta.week);
       const st = computeStudentStats(sid);
-      const catA = getTkaCategory(wd.scoreA);
-      const catB = getTkaCategory(wd.scoreB);
-      const isS1 = sid === "s1";
-      const accentBar = isS1 ? "bg-indigo-600" : "bg-teal-600";
-      const accentSoft = isS1 ? "bg-indigo-50 text-indigo-800 border-indigo-200" : "bg-teal-50 text-teal-800 border-teal-200";
+      const theme = resolveReportTheme(sid);
+      const catA = getTkaColorStyle(wd.scoreA);
+      const catB = getTkaColorStyle(wd.scoreB);
+      const gradId = `hdrGrad_${sid}_${meta.week}_${Math.floor(Math.random() * 10000)}`;
 
-      const elements = ["Bilangan", "Aljabar", "Geometri & Pengukuran", "Data & Peluang"];
-      const elementSummaryHtml = elements.map(elName => {
-        const items = KISI_MATERI.filter(m => m.element === elName);
+      // Palet warna berbeda untuk masing masing 4 elemen Kemendikdasmen
+      const elementPalette = [
+        { name: "Bilangan", hex: "#4f46e5", track: "#e0e7ff", bg: "#eef2ff", text: "#3730a3" },
+        { name: "Aljabar", hex: "#7c3aed", track: "#ede9fe", bg: "#f5f3ff", text: "#5b21b6" },
+        { name: "Geometri & Pengukuran", hex: "#0d9488", track: "#ccfbf1", bg: "#f0fdfa", text: "#115e59" },
+        { name: "Data & Peluang", hex: "#d97706", track: "#fef3c7", bg: "#fffbeb", text: "#b45309" }
+      ];
+
+      const elementSummaryHtml = elementPalette.map(el => {
+        const items = KISI_MATERI.filter(m => m.element === el.name);
         let done = 0;
         items.forEach(m => {
           if (s.materi[m.id].konsep) done++;
@@ -1367,14 +1606,12 @@
         });
         const pct = Math.round((done / (items.length * 2)) * 100);
         return `
-          <div>
-            <div class="flex justify-between text-[11px] font-semibold text-slate-700 mb-1">
-              <span>${escapeHtml(elName)}</span>
-              <span>${pct}%</span>
+          <div class="p-2.5 rounded-xl border" style="background-color:${el.bg}; border-color:${el.track};">
+            <div class="flex justify-between items-center text-[11px] font-bold mb-1.5" style="color:${el.text};">
+              <span>${escapeHtml(el.name)}</span>
+              <span class="px-1.5 py-0.5 rounded-md bg-white/85 text-[10px]">${pct}%</span>
             </div>
-            <div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
-              <div class="h-full ${accentBar} rounded-full" style="width:${pct}%"></div>
-            </div>
+            ${buildSvgProgressBar(pct, el.hex, "#ffffff")}
           </div>
         `;
       }).join("");
@@ -1382,126 +1619,223 @@
       const topicListHtml = meta.topics.map((t, i) => {
         const ok = !!wd.topics[i];
         return `
-          <li class="flex items-start gap-2 text-xs">
-            <span class="mt-0.5 w-4 h-4 rounded-full flex items-center justify-center text-[10px] font-bold flex-shrink-0 ${ok ? "bg-emerald-100 text-emerald-700" : "bg-slate-100 text-slate-400"}">
-              ${ok ? "✓" : "•"}
-            </span>
-            <span class="${ok ? "text-slate-800 font-medium" : "text-slate-500"}">${escapeHtml(t)}</span>
+          <li class="flex items-start gap-2 text-xs p-2 rounded-lg border" style="background-color:${ok ? "#ecfdf5" : "#f8fafc"}; border-color:${ok ? "#a7f3d0" : "#e2e8f0"};">
+            <svg width="16" height="16" viewBox="0 0 16 16" class="flex-shrink-0 mt-0.5">
+              <circle cx="8" cy="8" r="7.5" fill="${ok ? "#10b981" : "#cbd5e1"}" />
+              ${ok
+                ? `<path d="M4.8 8.2l2.1 2.1 4.3-4.6" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />`
+                : `<circle cx="8" cy="8" r="2.2" fill="#ffffff" />`
+              }
+            </svg>
+            <span class="${ok ? "text-slate-800 font-semibold" : "text-slate-500"} leading-snug">${escapeHtml(t)}</span>
           </li>
         `;
       }).join("");
 
-      const feedbackItemsHtml = (wd.errors && wd.errors.length > 0)
-        ? wd.errors.map(k => `<li class="text-xs text-slate-700 leading-relaxed">• ${escapeHtml(ERROR_PARENT_DESC[k] || k)}</li>`).join("")
-        : `<li class="text-xs text-emerald-700 font-medium">• Tidak ditemukan kendala signifikan; pemahaman konsep dan ketelitian siswa pada minggu ini terjaga dengan baik.</li>`;
+      const hasErrors = wd.errors && wd.errors.length > 0;
+      const feedbackItemsHtml = hasErrors
+        ? wd.errors.map(k => `
+            <li class="flex items-start gap-2 text-xs text-amber-950 leading-relaxed">
+              <svg width="14" height="14" viewBox="0 0 14 14" class="flex-shrink-0 mt-0.5">
+                <circle cx="7" cy="7" r="6" fill="#f59e0b" />
+                <text x="7" y="10.2" text-anchor="middle" font-size="9" font-weight="800" fill="#ffffff">!</text>
+              </svg>
+              <span>${escapeHtml(ERROR_PARENT_DESC[k] || k)}</span>
+            </li>
+          `).join("")
+        : `
+          <li class="flex items-start gap-2 text-xs text-emerald-900 font-medium leading-relaxed">
+            <svg width="15" height="15" viewBox="0 0 16 16" class="flex-shrink-0 mt-0.5">
+              <circle cx="8" cy="8" r="7.5" fill="#10b981" />
+              <path d="M4.8 8.2l2.1 2.1 4.3-4.6" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span>Sangat baik! Pemahaman konsep dan ketelitian siswa pada minggu ini terjaga dengan optimal tanpa kendala menonjol.</span>
+          </li>
+        `;
+
+      const statusChip = (label, done) => `
+        <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold border"
+          style="background-color:${done ? "#d1fae5" : "#f1f5f9"}; color:${done ? "#065f46" : "#475569"}; border-color:${done ? "#6ee7b7" : "#cbd5e1"};">
+          <span>${done ? "✓" : "○"}</span> ${label}
+        </span>
+      `;
 
       return `
-        <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm">
-          <!-- Kop Laporan -->
-          <div class="bg-navy-800 text-white px-6 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-            <div>
-              <div class="text-[10px] font-bold uppercase tracking-widest text-indigo-200">Laporan Perkembangan Mingguan Orang Tua</div>
-              <h3 class="text-base sm:text-lg font-extrabold tracking-tight mt-0.5">Program Intensif TKA Matematika SMP</h3>
-            </div>
-            <div class="text-left sm:text-right">
-              <span class="inline-block px-2.5 py-1 rounded-lg bg-white/15 text-xs font-bold">Minggu ${meta.week} dari 15</span>
-              <div class="text-[11px] text-slate-300 mt-1">${escapeHtml(formatIndonesianDate())}</div>
+        <div class="report-color-preserve bg-white rounded-2xl overflow-hidden shadow-md border-2" style="border-color:${theme.accentBorder};">
+          <!-- KOP LAPORAN BERWARNA BERBASIS SVG GRADIENT (DIJAMIN TERCETAK BERWARNA) -->
+          <div class="relative overflow-hidden">
+            <svg viewBox="0 0 800 112" preserveAspectRatio="none" class="absolute inset-0 w-full h-full block">
+              <defs>
+                <linearGradient id="${gradId}" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="${theme.gradStart}" />
+                  <stop offset="55%" stop-color="${theme.gradMid}" />
+                  <stop offset="100%" stop-color="${theme.gradEnd}" />
+                </linearGradient>
+              </defs>
+              <rect width="800" height="112" fill="url(#${gradId})" />
+              <circle cx="745" cy="18" r="75" fill="#ffffff" fill-opacity="0.10" />
+              <circle cx="670" cy="108" r="52" fill="#ffffff" fill-opacity="0.08" />
+              <circle cx="48" cy="105" r="46" fill="#ffffff" fill-opacity="0.07" />
+              <rect x="0" y="106" width="800" height="6" fill="#fbbf24" />
+            </svg>
+            <div class="relative z-10 px-6 py-4 text-white flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+              <div>
+                <span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-white/20 text-white border border-white/30">
+                  Laporan Perkembangan Mingguan Orang Tua
+                </span>
+                <h3 class="text-lg sm:text-xl font-extrabold tracking-tight mt-1 text-white">
+                  Program Intensif TKA Matematika SMP
+                </h3>
+                <p class="text-[11px] text-white/90 font-medium">
+                  ${meta.phase === 1 ? "Fase 1: Penguatan Fondasi & Pendalaman Konsep" : "Fase 2: Intensive Drilling Soal TKA"}
+                </p>
+              </div>
+              <div class="text-left sm:text-right flex sm:flex-col items-center sm:items-end gap-2 sm:gap-1">
+                <span class="inline-block px-3 py-1 rounded-xl text-xs font-extrabold shadow-sm" style="background-color:#fbbf24; color:#0f172a;">
+                  Minggu ${meta.week} / 15
+                </span>
+                <div class="text-[11px] text-white/95 font-medium">${escapeHtml(formatIndonesianDate())}</div>
+              </div>
             </div>
           </div>
 
-          <div class="p-6 space-y-5">
-            <!-- Identitas Siswa -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3.5 rounded-xl border ${accentSoft}">
+          <div class="p-5 space-y-4">
+            <!-- IDENTITAS SISWA (KARTU BERWARNA DENGAN AKSEN TEPI TEBAL) -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3.5 rounded-xl border-l-4 border"
+              style="background-color:${theme.accentLight}; border-color:${theme.accentBorder}; border-left-color:${theme.accent};">
               <div class="text-xs space-y-1">
-                <div><span class="text-slate-500">Nama Siswa:</span> <strong class="text-slate-900">${escapeHtml(s.name)}</strong></div>
-                <div><span class="text-slate-500">Orang Tua/Wali:</span> <strong class="text-slate-900">${escapeHtml(s.parentName || "Bapak/Ibu Orang Tua Siswa")}</strong></div>
+                <div class="flex items-center gap-1.5">
+                  <span class="text-slate-500">Nama Siswa:</span>
+                  <strong class="text-sm font-extrabold" style="color:${theme.accentText};">${escapeHtml(s.name)}</strong>
+                </div>
+                <div><span class="text-slate-500">Orang Tua/Wali:</span> <strong class="text-slate-800">${escapeHtml(s.parentName || "Bapak/Ibu Orang Tua Siswa")}</strong></div>
               </div>
               <div class="text-xs space-y-1">
-                <div><span class="text-slate-500">Jadwal Privat:</span> <strong class="text-slate-900">${escapeHtml(s.schedule || "Privat Mingguan")}</strong></div>
-                <div><span class="text-slate-500">Target Skor Akhir:</span> <strong class="text-slate-900">${escapeHtml(s.target)} (Kategori Istimewa)</strong></div>
+                <div><span class="text-slate-500">Jadwal Privat:</span> <strong class="text-slate-800">${escapeHtml(s.schedule || "Privat Mingguan")}</strong></div>
+                <div>
+                  <span class="text-slate-500">Target Akhir:</span>
+                  <span class="inline-block px-2 py-0.5 rounded-full text-[11px] font-bold" style="background-color:#d1fae5; color:#065f46;">
+                    Skor ${escapeHtml(s.target)} (Istimewa)
+                  </span>
+                </div>
               </div>
             </div>
 
-            <!-- Fokus Materi & Status Pelaksanaan -->
-            <div class="space-y-2.5">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <h4 class="text-sm font-bold text-navy-800">1. Pelaksanaan & Pokok Bahasan Minggu ${meta.week}</h4>
-                <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700">Ketercapaian Sesi: ${prog.pct}%</span>
-              </div>
-              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 space-y-2">
-                <div class="text-xs font-bold text-slate-900">${escapeHtml(meta.title)} <span class="font-medium text-slate-500">(${escapeHtml(meta.element)})</span></div>
-                <div class="flex flex-wrap gap-1.5 text-[11px] font-semibold">
-                  ${meta.phase === 1 ? `<span class="px-2 py-0.5 rounded-md ${wd.konsep ? "bg-emerald-100 text-emerald-800" : "bg-slate-200 text-slate-600"}">Konsep: ${wd.konsep ? "Selesai" : "Belum"}</span>` : `<span class="px-2 py-0.5 rounded-md bg-amber-100 text-amber-800">Fase 2: Drilling Murni</span>`}
-                  <span class="px-2 py-0.5 rounded-md ${wd.setA ? "bg-emerald-100 text-emerald-800" : "bg-slate-200 text-slate-600"}">Set A (30 Soal Les): ${wd.setA ? "Selesai" : "Belum"}</span>
-                  <span class="px-2 py-0.5 rounded-md ${wd.setB ? "bg-emerald-100 text-emerald-800" : "bg-slate-200 text-slate-600"}">Set B (20 Soal PR): ${wd.setB ? "Sudah Dikerjakan" : "Belum"}</span>
-                  <span class="px-2 py-0.5 rounded-md ${wd.forensics ? "bg-emerald-100 text-emerald-800" : "bg-slate-200 text-slate-600"}">Evaluasi: ${wd.forensics ? "Selesai" : "Belum"}</span>
+            <!-- 3 KARTU VISUAL SKOR & KETERCAPAIAN (CINCIN SVG BERWARNA) -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <!-- Ketercapaian Sesi -->
+              <div class="p-3 rounded-xl border flex items-center gap-3" style="background-color:${theme.accentLight}; border-color:${theme.accentBorder};">
+                ${buildSvgDonut(prog.pct, 100, theme.accent, "#ffffff", `${prog.pct}%`)}
+                <div>
+                  <div class="text-[10px] font-bold uppercase tracking-wider" style="color:${theme.accentText};">Ketercapaian Sesi</div>
+                  <div class="text-xs font-extrabold text-slate-900 mt-0.5">${prog.done} dari ${prog.total} poin</div>
+                  <div class="text-[10px] text-slate-600 mt-0.5">Minggu ${meta.week}</div>
                 </div>
-                <ul class="pt-2 border-t border-slate-200/80 space-y-1.5">
+              </div>
+
+              <!-- Skor Set A -->
+              <div class="p-3 rounded-xl border flex items-center gap-3" style="background-color:${catA.bg}; border-color:${catA.border};">
+                ${buildSvgDonut(wd.scoreA, 100, catA.hex, catA.track, wd.scoreA !== "" ? wd.scoreA : "—")}
+                <div>
+                  <div class="text-[10px] font-bold uppercase tracking-wider text-slate-600">Set A (30 Soal Les)</div>
+                  <span class="inline-block mt-1 px-2 py-0.5 rounded-full text-[10px] font-extrabold border"
+                    style="background-color:#ffffff; color:${catA.text}; border-color:${catA.border};">
+                    ${catA.label}
+                  </span>
+                </div>
+              </div>
+
+              <!-- Skor Set B -->
+              <div class="p-3 rounded-xl border flex items-center gap-3" style="background-color:${catB.bg}; border-color:${catB.border};">
+                ${buildSvgDonut(wd.scoreB, 100, catB.hex, catB.track, wd.scoreB !== "" ? wd.scoreB : "—")}
+                <div>
+                  <div class="text-[10px] font-bold uppercase tracking-wider text-slate-600">Set B (20 Soal PR)</div>
+                  <span class="inline-block mt-1 px-2 py-0.5 rounded-full text-[10px] font-extrabold border"
+                    style="background-color:#ffffff; color:${catB.text}; border-color:${catB.border};">
+                    ${catB.label}
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <!-- PELAKSANAAN & POKOK BAHASAN MINGGU INI -->
+            <div class="space-y-2">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h4 class="text-xs sm:text-sm font-extrabold flex items-center gap-2" style="color:${theme.accentText};">
+                  <span class="w-5 h-5 rounded-lg inline-flex items-center justify-center text-[11px] font-extrabold text-white" style="background-color:${theme.accent};">1</span>
+                  Materi & Ceklis Pokok Bahasan Minggu ${meta.week}
+                </h4>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold" style="background-color:${theme.badgeBg}; color:${theme.badgeText};">
+                  ${escapeHtml(meta.element)}
+                </span>
+              </div>
+              <div class="p-3.5 rounded-xl border border-slate-200 bg-white space-y-2.5">
+                <div class="text-xs sm:text-sm font-bold text-slate-900">${escapeHtml(meta.title)}</div>
+                <div class="flex flex-wrap gap-1.5">
+                  ${meta.phase === 1
+                    ? statusChip("Penguatan Konsep", wd.konsep)
+                    : `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold border" style="background-color:#fef3c7; color:#92400e; border-color:#fcd34d;">★ Drilling Murni</span>`
+                  }
+                  ${statusChip("Set A (30 Soal)", wd.setA)}
+                  ${statusChip("PR Set B (20 Soal)", wd.setB)}
+                  ${statusChip("Evaluasi & Refleksi", wd.forensics)}
+                </div>
+                <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2 border-t border-slate-100">
                   ${topicListHtml}
                 </ul>
               </div>
             </div>
 
-            <!-- Hasil Skor Minggu Ini -->
+            <!-- EVALUASI BELAJAR & CATATAN TUTOR -->
             <div class="space-y-2">
-              <h4 class="text-sm font-bold text-navy-800">2. Capaian Skor & Kategori TKA Minggu ${meta.week}</h4>
-              <div class="grid grid-cols-2 gap-3">
-                <div class="p-3.5 rounded-xl border border-slate-200 bg-white">
-                  <div class="text-[11px] font-semibold text-slate-500 uppercase">Skor Set A (30 Soal Les)</div>
-                  <div class="mt-1 flex items-baseline gap-2">
-                    <span class="text-2xl font-extrabold text-slate-900">${wd.scoreA !== "" ? escapeHtml(wd.scoreA) : "—"}</span>
-                    <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full border ${catA.badge}">${catA.label}</span>
-                  </div>
-                </div>
-                <div class="p-3.5 rounded-xl border border-slate-200 bg-white">
-                  <div class="text-[11px] font-semibold text-slate-500 uppercase">Skor Set B (20 Soal PR)</div>
-                  <div class="mt-1 flex items-baseline gap-2">
-                    <span class="text-2xl font-extrabold text-slate-900">${wd.scoreB !== "" ? escapeHtml(wd.scoreB) : "—"}</span>
-                    <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full border ${catB.badge}">${catB.label}</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Evaluasi & Catatan Tutor -->
-            <div class="space-y-2">
-              <h4 class="text-sm font-bold text-navy-800">3. Evaluasi Belajar & Rekomendasi Penguatan</h4>
-              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 space-y-2">
-                <ul class="space-y-1">
+              <h4 class="text-xs sm:text-sm font-extrabold flex items-center gap-2" style="color:${theme.accentText};">
+                <span class="w-5 h-5 rounded-lg inline-flex items-center justify-center text-[11px] font-extrabold text-white" style="background-color:${theme.accent};">2</span>
+                Evaluasi Belajar & Rekomendasi Penguatan
+              </h4>
+              <div class="p-3.5 rounded-xl border space-y-2.5"
+                style="background-color:${hasErrors ? "#fffbeb" : "#ecfdf5"}; border-color:${hasErrors ? "#fde68a" : "#a7f3d0"};">
+                <ul class="space-y-1.5">
                   ${feedbackItemsHtml}
                 </ul>
                 ${wd.notes && wd.notes.trim() !== "" ? `
-                  <div class="pt-2 border-t border-slate-200 text-xs text-slate-800">
-                    <span class="font-bold text-navy-800">Catatan Khusus Tutor:</span> ${escapeHtml(wd.notes)}
+                  <div class="p-2.5 rounded-lg border-l-4 bg-white text-xs text-slate-800" style="border-left-color:${theme.accent};">
+                    <span class="font-extrabold" style="color:${theme.accentText};">Catatan Khusus Tutor:</span> ${escapeHtml(wd.notes)}
                   </div>
                 ` : ""}
               </div>
             </div>
 
             ${includeSummary ? `
-              <!-- Progres Kumulatif Siswa -->
-              <div class="space-y-2.5">
+              <!-- PROGRES KUMULATIF 4 ELEMEN KEMENDIKDASMEN (BERWARNA) -->
+              <div class="space-y-2">
                 <div class="flex flex-wrap items-center justify-between gap-2">
-                  <h4 class="text-sm font-bold text-navy-800">4. Progres Keseluruhan Program 15 Minggu</h4>
-                  <span class="text-xs font-semibold text-slate-600">RPP: <strong>${st.rppPct}%</strong> • Kisi Kisi: <strong>${st.materiPct}%</strong>${st.avgAll !== null ? ` • Rerata: <strong>${st.avgAll}</strong>` : ""}</span>
+                  <h4 class="text-xs sm:text-sm font-extrabold flex items-center gap-2" style="color:${theme.accentText};">
+                    <span class="w-5 h-5 rounded-lg inline-flex items-center justify-center text-[11px] font-extrabold text-white" style="background-color:${theme.accent};">3</span>
+                    Peta Penguasaan 4 Elemen TKA (Kumulatif 15 Minggu)
+                  </h4>
+                  <div class="flex flex-wrap gap-1.5 text-[11px] font-bold">
+                    <span class="px-2 py-0.5 rounded-md" style="background-color:${theme.accentLight}; color:${theme.accentText};">RPP ${st.rppPct}%</span>
+                    <span class="px-2 py-0.5 rounded-md" style="background-color:#f0fdfa; color:#115e59;">Kisi Kisi ${st.materiPct}%</span>
+                    ${st.avgAll !== null ? `<span class="px-2 py-0.5 rounded-md" style="background-color:#eff6ff; color:#1d4ed8;">Rerata ${st.avgAll}</span>` : ""}
+                  </div>
                 </div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3.5 rounded-xl border border-slate-200 bg-white">
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
                   ${elementSummaryHtml}
                 </div>
               </div>
             ` : ""}
 
-            <!-- Rencana Minggu Depan & Tanda Tangan -->
-            <div class="pt-3 border-t border-slate-200 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3 text-xs">
-              <div class="text-slate-600 max-w-md">
+            <!-- AGENDA MINGGU DEPAN & TANDA TANGAN TUTOR -->
+            <div class="pt-3 border-t-2 border-dashed flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-xs" style="border-color:${theme.accentBorder};">
+              <div class="p-2.5 rounded-xl flex-1 border" style="background-color:${theme.accentLight}; border-color:${theme.accentBorder};">
                 ${nextMeta
-                  ? `<strong class="text-slate-800">Agenda Minggu ${nextMeta.week}:</strong> ${escapeHtml(nextMeta.title)} (${escapeHtml(nextMeta.element)}).`
-                  : `<strong class="text-slate-800">Penutup:</strong> Rangkaian program 15 minggu telah selesai.`
+                  ? `<span class="font-extrabold" style="color:${theme.accentText};">Agenda Minggu ${nextMeta.week}:</span> <span class="text-slate-800 font-medium">${escapeHtml(nextMeta.title)} (${escapeHtml(nextMeta.element)})</span>`
+                  : `<span class="font-extrabold" style="color:${theme.accentText};">Penutup Program:</span> <span class="text-slate-800 font-medium">Seluruh 15 minggu persiapan TKA Matematika SMP telah tuntas.</span>`
                 }
               </div>
-              <div class="text-left sm:text-right">
-                <div class="text-[11px] text-slate-500">Disusun oleh,</div>
-                <div class="font-bold text-navy-800 mt-0.5">${escapeHtml(appState.tutorName || "Tutor Privat Matematika")}</div>
+              <div class="text-left sm:text-right px-2">
+                <div class="text-[10px] uppercase tracking-wider text-slate-500 font-semibold">Tutor Pembimbing,</div>
+                <div class="text-sm font-extrabold mt-0.5" style="color:${theme.accentText};">${escapeHtml(appState.tutorName || "Tutor Privat Matematika")}</div>
               </div>
             </div>
           </div>
@@ -1514,6 +1848,7 @@
       const sid = appState.ui.reportStudent || "s1";
       const weekNum = Number(appState.ui.reportWeek) || 1;
       const includeSummary = appState.ui.reportIncludeSummary !== false;
+      const reportTheme = appState.ui.reportTheme || "auto";
       const s = appState.students[sid];
       const wd = s.weeks[weekNum];
 
@@ -1521,17 +1856,34 @@
         `<option value="${w.week}" ${w.week === weekNum ? "selected" : ""}>Minggu ${w.week}: ${escapeHtml(w.title)}</option>`
       ).join("");
 
+      const themeOptions = [
+        { key: "auto", label: "Otomatis Siswa", swatch: sid === "s1" ? "from-indigo-700 to-blue-500" : "from-teal-700 to-emerald-500" },
+        { key: "royal", label: "Biru Royal", swatch: "from-indigo-700 to-blue-500" },
+        { key: "emerald", label: "Zamrud Toska", swatch: "from-teal-700 to-emerald-500" },
+        { key: "sunset", label: "Ungu Koral", swatch: "from-purple-700 to-pink-500" }
+      ];
+
+      const themeBtnsHtml = themeOptions.map(t => `
+        <button type="button" onclick="setReportTheme('${t.key}')"
+          class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold border transition ${
+            reportTheme === t.key ? "bg-slate-900 text-white border-slate-900 shadow-sm" : "bg-white text-slate-700 border-slate-200 hover:bg-slate-50"
+          }">
+          <span class="w-3.5 h-3.5 rounded-full bg-gradient-to-br ${t.swatch} border border-white/60"></span>
+          ${t.label}
+        </button>
+      `).join("");
+
       const waText = buildWaReportText(sid, weekNum, includeSummary);
       const cardHtml = buildFormalReportCardHtml(sid, weekNum, includeSummary);
 
       container.innerHTML = `
-        <!-- Panel Kontrol Pemilihan Siswa & Minggu -->
+        <!-- Panel Kontrol Pemilihan Siswa, Minggu, & Tema Warna -->
         <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200 space-y-4">
           <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
             <div>
               <h2 class="text-base font-bold text-slate-900">Generator Laporan Mingguan Orang Tua</h2>
               <p class="text-xs text-slate-500 mt-0.5">
-                Pilih satu siswa dan minggu pertemuan. Data kedua siswa terisolasi otomatis demi menjaga privasi orang tua masing masing.
+                Pilih satu siswa, minggu pertemuan, dan tema warna PDF. Data kedua siswa terisolasi otomatis demi menjaga privasi orang tua masing masing.
               </p>
             </div>
             <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold ${sid === "s1" ? "bg-indigo-50 text-indigo-700 border border-indigo-200" : "bg-teal-50 text-teal-700 border border-teal-200"}">
@@ -1569,9 +1921,15 @@
               <label class="flex items-center gap-2 p-2 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer w-full">
                 <input type="checkbox" class="custom-check ${sid === "s1" ? "check-s1" : "check-s2"}" ${includeSummary ? "checked" : ""}
                   onchange="toggleReportIncludeSummary(this.checked)" />
-                <span class="text-xs font-semibold text-slate-700">Sertakan Rekap 15 Minggu</span>
+                <span class="text-xs font-semibold text-slate-700">Sertakan Peta 4 Elemen</span>
               </label>
             </div>
+          </div>
+
+          <!-- Pilihan Tema Warna Cetak PDF -->
+          <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-100">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mr-1">Tema Warna PDF:</span>
+            ${themeBtnsHtml}
           </div>
 
           <!-- Edit Cepat Catatan Khusus Tutor Untuk Laporan Ini -->
@@ -1585,17 +1943,23 @@
           </div>
         </div>
 
-        <!-- Dua Panel Output Berdampingan: Kartu Formal PDF & Pesan WhatsApp -->
+        <!-- Dua Panel Output Berdampingan: Kartu Formal PDF Berwarna & Pesan WhatsApp -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-          <!-- KIRI: PRATINJAU KARTU LAPORAN FORMAL (PDF / CETAK) -->
+          <!-- KIRI: PRATINJAU KARTU LAPORAN FORMAL (PDF / CETAK PENUH WARNA) -->
           <div class="lg:col-span-7 space-y-3">
-            <div class="flex items-center justify-between gap-2">
-              <h3 class="text-sm font-bold text-slate-800">Pratinjau Kartu Laporan Formal (1 Halaman PDF)</h3>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-sm font-bold text-slate-800">Pratinjau Kartu Laporan PDF Berwarna (1 Halaman A4)</h3>
               <button type="button" onclick="printParentReport()"
-                class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-navy-800 hover:bg-navy-700 text-white shadow-sm transition">
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
-                Cetak / Simpan PDF Khusus ${escapeHtml(s.name)}
+                class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-700 hover:to-blue-700 text-white shadow-sm transition">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+                Cetak / Simpan PDF Berwarna (${escapeHtml(s.name)})
               </button>
+            </div>
+            <div class="px-3.5 py-2.5 rounded-xl bg-blue-50 border border-blue-200 text-[11px] text-blue-900 flex items-start gap-2">
+              <svg class="w-4 h-4 text-blue-600 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              <span>
+                <strong>Tip Simpan PDF Penuh Warna:</strong> Header gradien, cincin skor, dan grafik batang telah dirancang berbasis SVG agar selalu berwarna. Untuk hasil warna latar kotak paling maksimal, pastikan opsi <strong>"Grafis latar / Background graphics"</strong> tercentang pada menu <em>Pengaturan lainnya (More settings)</em> di jendela cetak.
+              </span>
             </div>
             ${cardHtml}
           </div>
@@ -1665,6 +2029,12 @@
       renderLaporanView();
     }
 
+    function setReportTheme(themeKey) {
+      appState.ui.reportTheme = themeKey;
+      saveState();
+      renderLaporanView();
+    }
+
     function toggleReportIncludeSummary(checked) {
       appState.ui.reportIncludeSummary = checked;
       saveState();
@@ -1712,11 +2082,16 @@
       const printArea = document.getElementById("parentReportPrintArea");
       if (!printArea) return;
 
+      const s = appState.students[sid];
+      const prevTitle = document.title;
+      document.title = `Laporan_TKA_Minggu${weekNum}_${s.name.replace(/\s+/g, "_")}`;
+
       printArea.innerHTML = buildFormalReportCardHtml(sid, weekNum, includeSummary);
       document.body.classList.add("printing-parent-report");
 
       const cleanup = () => {
         document.body.classList.remove("printing-parent-report");
+        document.title = prevTitle;
         window.removeEventListener("afterprint", cleanup);
       };
       window.addEventListener("afterprint", cleanup);
@@ -1727,251 +2102,8 @@
     }
 
     // =========================================================================
-    // 8. RENDER TAB 3: PERBANDINGAN & GRAFIK PROGRES 2 SISWA
+    // 9B. HANDLER FILTER & CEKLIS TRACKER
     // =========================================================================
-    function buildTrendChartSvg() {
-      const W = 820;
-      const H = 260;
-      const padL = 44;
-      const padR = 24;
-      const padT = 22;
-      const padB = 36;
-      const chartW = W - padL - padR;
-      const chartH = H - padT - padB;
-
-      const xForWeek = (w) => padL + ((w - 1) / 14) * chartW;
-      const yForScore = (sc) => padT + chartH - (Math.max(0, Math.min(100, sc)) / 100) * chartH;
-
-      // Garis acuan kategori TKA (33.33, 56.67, 95)
-      const gridLines = [0, 33.33, 56.67, 95, 100].map(val => {
-        const y = yForScore(val);
-        const label = val === 95 ? "95 (Istimewa)" : (val === 56.67 ? "56,7 (Baik)" : (val === 33.33 ? "33,3" : val));
-        const stroke = val === 95 ? "#10b981" : "#e2e8f0";
-        const dash = val === 95 ? "4 4" : "";
-        return `
-          <line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="${stroke}" stroke-width="1" stroke-dasharray="${dash}" />
-          <text x="${padL - 6}" y="${y + 3}" text-anchor="end" font-size="9.5" fill="${val === 95 ? "#047857" : "#64748b"}">${label}</text>
-        `;
-      }).join("");
-
-      const xLabels = RPP_WEEKS.map(w => {
-        const x = xForWeek(w.week);
-        return `<text x="${x}" y="${H - 12}" text-anchor="middle" font-size="10" font-weight="600" fill="#64748b">M${w.week}</text>`;
-      }).join("");
-
-      // Pembatas Fase 1 vs Fase 2
-      const dividerX = (xForWeek(7) + xForWeek(8)) / 2;
-      const phaseLine = `
-        <line x1="${dividerX}" y1="${padT}" x2="${dividerX}" y2="${H - padB}" stroke="#f59e0b" stroke-width="1.2" stroke-dasharray="4 3" />
-        <text x="${dividerX - 6}" y="${padT + 10}" text-anchor="end" font-size="9" font-weight="700" fill="#2563eb">FASE 1 (FONDASI)</text>
-        <text x="${dividerX + 6}" y="${padT + 10}" text-anchor="start" font-size="9" font-weight="700" fill="#d97706">FASE 2 (DRILLING)</text>
-      `;
-
-      const getAvgWeekScore = (sid, weekNum) => {
-        const wd = appState.students[sid].weeks[weekNum];
-        const vals = [];
-        if (wd.scoreA !== "" && !isNaN(Number(wd.scoreA))) vals.push(Number(wd.scoreA));
-        if (wd.scoreB !== "" && !isNaN(Number(wd.scoreB))) vals.push(Number(wd.scoreB));
-        if (!vals.length) return null;
-        return vals.reduce((a, b) => a + b, 0) / vals.length;
-      };
-
-      const renderSeries = (sid, color) => {
-        const pts = [];
-        RPP_WEEKS.forEach(w => {
-          const sc = getAvgWeekScore(sid, w.week);
-          if (sc !== null) {
-            pts.push({ week: w.week, sc, x: xForWeek(w.week), y: yForScore(sc) });
-          }
-        });
-        if (!pts.length) return "";
-        const poly = pts.map(p => `${p.x},${p.y}`).join(" ");
-        const dots = pts.map(p => `
-          <circle cx="${p.x}" cy="${p.y}" r="4.5" fill="#ffffff" stroke="${color}" stroke-width="2.5">
-            <title>${escapeHtml(appState.students[sid].name)} • Minggu ${p.week}: ${p.sc.toFixed(1)}</title>
-          </circle>
-        `).join("");
-        return `
-          <polyline fill="none" stroke="${color}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="${poly}" />
-          ${dots}
-        `;
-      };
-
-      return `
-        <svg viewBox="0 0 ${W} ${H}" class="w-full h-auto">
-          ${gridLines}
-          ${phaseLine}
-          ${xLabels}
-          ${renderSeries("s1", "#4f46e5")}
-          ${renderSeries("s2", "#0d9488")}
-        </svg>
-      `;
-    }
-
-    function renderAnalitikView() {
-      const container = document.getElementById("analitikContainer");
-      const s1 = appState.students.s1;
-      const s2 = appState.students.s2;
-      const st1 = computeStudentStats("s1");
-      const st2 = computeStudentStats("s2");
-
-      const elements = ["Bilangan", "Aljabar", "Geometri & Pengukuran", "Data & Peluang"];
-      const elementBarsHtml = elements.map(elName => {
-        const items = KISI_MATERI.filter(m => m.element === elName);
-        const calc = (sid) => {
-          let done = 0;
-          items.forEach(m => {
-            if (appState.students[sid].materi[m.id].konsep) done++;
-            if (appState.students[sid].materi[m.id].drilling) done++;
-          });
-          return Math.round((done / (items.length * 2)) * 100);
-        };
-        const p1 = calc("s1");
-        const p2 = calc("s2");
-
-        return `
-          <div class="space-y-1.5">
-            <div class="flex justify-between text-xs font-bold text-slate-700">
-              <span>${escapeHtml(elName)}</span>
-              <span class="text-slate-500 font-medium">${items.length} indikator</span>
-            </div>
-            <div class="space-y-1">
-              <div class="flex items-center gap-2">
-                <span class="w-24 text-[11px] font-semibold text-indigo-700 truncate">${escapeHtml(s1.name)}</span>
-                <div class="flex-1 h-2.5 bg-slate-100 rounded-full overflow-hidden">
-                  <div class="h-full bg-indigo-600 rounded-full transition-all" style="width:${p1}%"></div>
-                </div>
-                <span class="w-10 text-right text-[11px] font-bold text-indigo-700">${p1}%</span>
-              </div>
-              <div class="flex items-center gap-2">
-                <span class="w-24 text-[11px] font-semibold text-teal-700 truncate">${escapeHtml(s2.name)}</span>
-                <div class="flex-1 h-2.5 bg-slate-100 rounded-full overflow-hidden">
-                  <div class="h-full bg-teal-600 rounded-full transition-all" style="width:${p2}%"></div>
-                </div>
-                <span class="w-10 text-right text-[11px] font-bold text-teal-700">${p2}%</span>
-              </div>
-            </div>
-          </div>
-        `;
-      }).join("");
-
-      const renderErrorCard = (student, stats, colorCls) => {
-        const rows = ERROR_TYPES.map(et => {
-          const cnt = stats.errorCounts[et.key] || 0;
-          return `
-            <div class="flex items-center justify-between py-1.5 border-b border-slate-100 last:border-0 text-xs">
-              <span class="text-slate-600 font-medium">${et.label}</span>
-              <span class="px-2 py-0.5 rounded-full font-bold ${cnt > 0 ? "bg-rose-50 text-rose-700 border border-rose-200" : "bg-slate-100 text-slate-400"}">${cnt} minggu</span>
-            </div>
-          `;
-        }).join("");
-
-        return `
-          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
-            <div class="flex items-center justify-between mb-3">
-              <h4 class="text-sm font-bold ${colorCls}">Rekap Error Forensics: ${escapeHtml(student.name)}</h4>
-              <span class="text-xs text-slate-500">Set A: <strong>${stats.avgA ?? "—"}</strong> • Set B: <strong>${stats.avgB ?? "—"}</strong></span>
-            </div>
-            <div>${rows}</div>
-          </div>
-        `;
-      };
-
-      // Tabel Ringkas 15 Minggu (Status & Skor Kedua Siswa)
-      const matrixRows = RPP_WEEKS.map(w => {
-        const p1 = getWeekChecklistCount(s1, w.week);
-        const p2 = getWeekChecklistCount(s2, w.week);
-        const w1 = s1.weeks[w.week];
-        const w2 = s2.weeks[w.week];
-        return `
-          <tr class="border-t border-slate-100 text-xs hover:bg-slate-50">
-            <td class="py-2.5 px-3 font-bold text-navy-800 whitespace-nowrap">Minggu ${w.week}</td>
-            <td class="py-2.5 px-3 text-slate-700">${escapeHtml(w.title)}</td>
-            <td class="py-2.5 px-3 text-center bg-indigo-50/30 font-bold text-indigo-700">${p1.pct}%</td>
-            <td class="py-2.5 px-3 text-center bg-indigo-50/30 text-slate-700">${w1.scoreA || "—"} / ${w1.scoreB || "—"}</td>
-            <td class="py-2.5 px-3 text-center bg-teal-50/30 font-bold text-teal-700">${p2.pct}%</td>
-            <td class="py-2.5 px-3 text-center bg-teal-50/30 text-slate-700">${w2.scoreA || "—"} / ${w2.scoreB || "—"}</td>
-          </tr>
-        `;
-      }).join("");
-
-      container.innerHTML = `
-        <!-- Grafik Tren Skor Mingguan -->
-        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
-          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
-            <div>
-              <h3 class="text-base font-bold text-slate-900">Grafik Tren Skor Rata Rata per Minggu (M1 hingga M15)</h3>
-              <p class="text-xs text-slate-500">Menampilkan rata rata skor Set A & Set B setiap siswa dibandingkan garis target Istimewa (95).</p>
-            </div>
-            <div class="flex items-center gap-4 text-xs font-semibold">
-              <span class="inline-flex items-center gap-1.5 text-indigo-700">
-                <span class="w-3 h-3 rounded-full bg-indigo-600"></span> ${escapeHtml(s1.name)}
-              </span>
-              <span class="inline-flex items-center gap-1.5 text-teal-700">
-                <span class="w-3 h-3 rounded-full bg-teal-600"></span> ${escapeHtml(s2.name)}
-              </span>
-            </div>
-          </div>
-          <div class="w-full overflow-x-auto">
-            <div class="min-w-[600px]">
-              ${buildTrendChartSvg()}
-            </div>
-          </div>
-        </div>
-
-        <!-- Penguasaan 4 Elemen + Rekap Error Forensics -->
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
-          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-4">
-            <div>
-              <h3 class="text-base font-bold text-slate-900">Peta Penguasaan 4 Elemen Kisi Kisi</h3>
-              <p class="text-xs text-slate-500">Gabungan ceklis penguasaan Konsep dan Drilling pada setiap elemen.</p>
-            </div>
-            <div class="space-y-4">
-              ${elementBarsHtml}
-            </div>
-          </div>
-
-          <div class="space-y-4">
-            ${renderErrorCard(s1, st1, "text-indigo-700")}
-            ${renderErrorCard(s2, st2, "text-teal-700")}
-          </div>
-        </div>
-
-        <!-- Tabel Komparasi Cepat 15 Minggu -->
-        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-          <div class="px-5 py-4 bg-slate-50 border-b border-slate-200">
-            <h3 class="text-base font-bold text-slate-900">Rekap Lengkap 15 Pertemuan (Set A / Set B)</h3>
-          </div>
-          <div class="overflow-x-auto">
-            <table class="w-full text-left border-collapse min-w-[640px]">
-              <thead>
-                <tr class="text-[11px] font-bold uppercase tracking-wider text-slate-500 border-b border-slate-200">
-                  <th class="py-2.5 px-3">Minggu</th>
-                  <th class="py-2.5 px-3">Topik RPP</th>
-                  <th class="py-2.5 px-3 text-center bg-indigo-50/50 text-indigo-800">${escapeHtml(s1.name)} (%)</th>
-                  <th class="py-2.5 px-3 text-center bg-indigo-50/50 text-indigo-800">Skor A / B</th>
-                  <th class="py-2.5 px-3 text-center bg-teal-50/50 text-teal-800">${escapeHtml(s2.name)} (%)</th>
-                  <th class="py-2.5 px-3 text-center bg-teal-50/50 text-teal-800">Skor A / B</th>
-                </tr>
-              </thead>
-              <tbody>
-                ${matrixRows}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      `;
-    }
-
-    // =========================================================================
-    // 9. HANDLER INTERAKSI PENGGUNA
-    // =========================================================================
-    function switchTab(tab) {
-      appState.ui.activeTab = tab;
-      saveState();
-      renderAll();
-    }
-
     function setPhaseFilter(val) {
       appState.ui.phaseFilter = val;
       saveState();
@@ -2114,33 +2246,6 @@
       closeProfileModal();
       renderAll();
       showToast("Profil tutor dan kedua siswa berhasil diperbarui.");
-    }
-
-    function closeProfileModal() {
-      document.getElementById("profileModal").classList.add("hidden");
-    }
-
-    function saveProfiles() {
-      const n1 = document.getElementById("inputS1Name").value.trim() || "Siswa 1";
-      const sc1 = document.getElementById("inputS1Schedule").value.trim() || "Privat";
-      const t1 = Math.max(0, Math.min(100, Number(document.getElementById("inputS1Target").value) || 95));
-
-      const n2 = document.getElementById("inputS2Name").value.trim() || "Siswa 2";
-      const sc2 = document.getElementById("inputS2Schedule").value.trim() || "Privat";
-      const t2 = Math.max(0, Math.min(100, Number(document.getElementById("inputS2Target").value) || 95));
-
-      appState.students.s1.name = n1;
-      appState.students.s1.schedule = sc1;
-      appState.students.s1.target = t1;
-
-      appState.students.s2.name = n2;
-      appState.students.s2.schedule = sc2;
-      appState.students.s2.target = t2;
-
-      saveState();
-      closeProfileModal();
-      renderAll();
-      showToast("Profil kedua siswa berhasil diperbarui.");
     }
 
     function openResetModal() {
